@@ -1,0 +1,46 @@
+{
+  "url": "https://library.csp.edu/bs5home?bs5=1",
+  "state": "default",
+  "axeVersion": "4.14.1",
+  "scanDate": "2026-12-05",
+  "counts": { "violations": 1, "incomplete": 2, "passes": 30, "inapplicable": 33 },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "wcagSC": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "affected": 20,
+      "example": ".ne-card:nth-child(1) > .ne-card-body > .ne-placeholder > p"
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "wcag": ["wcag2a"],
+      "wcagSC": "4.1.2",
+      "help": "Elements must only use permitted ARIA attributes",
+      "affected": 1,
+      "example": ".footer-social"
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "wcagSC": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine — pseudo-element/gradient background)",
+      "affected": 22,
+      "example": ".hero-eyebrow"
+    }
+  ],
+  "interactionChecks": {
+    "findResourcesDropdown_mouseClick": "opens correctly, no new axe violations vs. default state",
+    "findResourcesDropdown_keyboardEnter": "PASS — aria-expanded false→true, panel visible, confirms docs/qa QA-002 fix is live (desktop dropdowns previously required a pointer)",
+    "findResourcesDropdown_escape": "PASS — aria-expanded true→false, focus returns to the trigger button",
+    "oneSearch_emptySubmit": "PASS — stays safely on the homepage, no console errors",
+    "oneSearch_querySubmit_fermentation": "PASS — navigates to the real Primo results page (vendor domain, out of scope), confirms docs/qa QA-001 fix is live (previously threw 'doSearch is not defined')",
+    "mobileViewport_320_390": "NOT TESTED — resize_window reported success but window.innerWidth stayed 1124 regardless of requested size; this session's browser tooling can't actually change the rendered viewport. Flagged in audits/stack.md and deferred to Phase 6 as needing human verification on a real narrow viewport/device."
+  }
+}
