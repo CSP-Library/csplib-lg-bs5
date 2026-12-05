@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "wcag/h30": "error",
+    "wcag/h36": "error",
+    "wcag/h37": "error",
+    "wcag/h67": "error",
+    "wcag/h71": "error",
+    "no-redundant-role": "error",
+    "prefer-native-element": "error",
+    "input-missing-label": "error",
+    "no-autoplay": "error"
+  }
+}

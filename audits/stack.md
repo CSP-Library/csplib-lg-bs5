@@ -48,6 +48,19 @@ So the scan methodology per page in `audits/pages.json` is:
 - CIC/Writing/Tutoring local harnesses — manual review + screenshots only, no axe-core run.
 - 404 — logged as out of scope (vendor/platform page), not scanned.
 
+## Phase 3 linter — added but NOT verified in this session
+
+`package.json` and `.htmlvalidate.json` were added at the repo root for Phase 3's static-analysis linter (`html-validate`, matching "Plain HTML, server templates, or anything else" in the plan). **This is new to the repo** — CLAUDE.md is explicit that this repo has "no build tools, no npm, no compilation." Scoped deliberately as dev-only tooling for the audit/CI gate, not a change to how the site is deployed (nothing under `libguides/`/`subsites/` changes, and `package.json` says so in its own description).
+
+Because this sandbox has no Node/npx (same gap as the axe-core CLI — see above), **this session could not run `npm install` or `npx html-validate` to confirm the config actually works** — the ruleset is a best-effort guess at what's safe for linting HTML *fragments* (these files have no `<!DOCTYPE>`/`<html>`/`<head>`/`<body>` wrapper) rather than full documents. **Before relying on this for Phase 4 triage or Phase 7 CI, run it yourself:**
+
+```bash
+npm install
+npx html-validate "libguides/**/*.html" "subsites/**/*.html"
+```
+
+If it errors out on the fragment structure or produces noisy false positives, the `.htmlvalidate.json` ruleset needs adjusting — this wasn't possible to iterate on without Node available here.
+
 ## Pre-existing accessibility work (baseline to build on, not duplicate)
 
 `docs/qa/2026-10-19-baseline-audit.md` + `2026-10-19-remediation-log.md` already document 20 findings (QA-001–QA-020) from a manual audit of this same `updates` branch, several already fixed and live, others open or awaiting an owner decision. This WCAG 2.1 AA pass cross-references new findings against that register (`docs/qa/`) rather than re-discovering the same issues from scratch — see `audits/triage.md` once Phase 4 runs.
