@@ -35,6 +35,7 @@
       "example": ".hero-eyebrow"
     }
   ],
+  "correction": "This baseline scan did NOT catch the footer-links color-contrast regression (see audits/triage.md T-01) that mba.json and contact.json did catch, even though the home page also carries body.s-lg-guide-body and is equally affected -- confirmed directly during Phase 5 fix verification (re-scanning this exact page caught it on a later load). The original per-page scope note ('not seen on the home-page scan... bs5home doesn't carry body.s-lg-guide-body') was wrong; corrected in audits/triage.md and audits/baseline/SUMMARY.md. Left unclear why this one scan missed it -- possibly a timing/race condition between CSS custom-property resolution and axe's evaluation on that particular page load -- but the underlying defect was present here the whole time.",
   "interactionChecks": {
     "findResourcesDropdown_mouseClick": "opens correctly, no new axe violations vs. default state",
     "findResourcesDropdown_keyboardEnter": "PASS — aria-expanded false→true, panel visible, confirms docs/qa QA-002 fix is live (desktop dropdowns previously required a pointer)",
