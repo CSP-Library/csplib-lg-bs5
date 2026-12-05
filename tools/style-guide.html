@@ -141,6 +141,7 @@
   <strong>CSP Library · Content Style Guide</strong>
   <a href="#headings">Headings</a>
   <a href="#box-title">Box Titles</a>
+  <a href="#links">Links</a>
   <a href="#alerts">Alerts</a>
   <a href="#buttons">Buttons</a>
   <a href="#feature">Feature Cards</a>
@@ -194,6 +195,27 @@
       <strong>Font note:</strong> this still renders in the site-wide body font (Poppins), not the brand display
       font used in nav/CTAs/headings elsewhere — a deliberate, not-yet-scheduled decision, not a bug in this page.
       Confirmed (2026-11) this matches live production exactly.
+    </div>
+  </section>
+
+  <!-- ═══════════════════ LINKS ═══════════════════ -->
+  <section class="sg-section" id="links">
+    <h2>Links</h2>
+    <p class="sg-desc">
+      A plain text link inside guide content — no class needed, just an ordinary <code>&lt;a href="…"&gt;</code>.
+      Styled automatically to the brand's teal (instead of Bootstrap's un-overridden default blue), with the
+      underline kept for visibility — don't remove it. Anything already using one of the site's own component
+      classes (a button-styled link, a card, a CTA) is untouched by this; it's only the baseline for inline prose
+      links that have no class of their own.
+    </p>
+    <div class="sg-preview">
+      <p>Visit the <a href="https://library.csp.edu">Library homepage</a> or check our
+        <a href="https://csp.libcal.com/hours/">current hours</a> for more information.</p>
+    </div>
+    <div class="sg-note">
+      <strong>Copy-paste:</strong> just write the link normally in Rich Text/HTML —
+      <code>&lt;a href="https://example.com"&gt;link text&lt;/a&gt;</code>, no class. Worth checking both states
+      after pasting: hover should darken, and Tab-focusing it should show a teal ring.
     </div>
   </section>
 

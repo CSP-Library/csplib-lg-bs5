@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM CSS
-   Version: 30
+   Version: 31
 
    DEV PHASE (current): this file is NOT pasted into Admin. It's loaded
    directly via <link> in libguides-3-header-html.html from this repo's
@@ -158,8 +158,14 @@
     .hero-search-form button { background: var(--csp-gold); color: var(--csp-navy); border: none; padding: 0 24px; font-family: var(--font-display); font-size: .9rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .15s; }
     .hero-search-form button:hover { background: var(--csp-gold-hover); }
     .hero-search-alts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    .hero-alt-link { font-size: .8rem; color: rgba(255,255,255,.5); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: color .15s; }
-    .hero-alt-link:visited { color: rgba(255,255,255,.5) !important; }
+    /* QA link audit: .5 alpha measured ~4.47:1 against the hero's own
+       navy overlay (worst case, the gradient's darkest stop) -- under
+       the 4.5:1 AA floor for normal text, and the thinnest margin of
+       any hero text token (siblings use .6-.85). Bumped to .6 to match
+       --csp-on-navy-muted, the same ratio already verified for footer/
+       breadcrumb text on navy. */
+    .hero-alt-link { font-size: .8rem; color: rgba(255,255,255,.6); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: color .15s; }
+    .hero-alt-link:visited { color: rgba(255,255,255,.6) !important; }
     .hero-alt-link:hover { color: var(--csp-gold-mid); }
     .hero-stats { display: flex; flex-direction: column; gap: 2px; }
     .hero-stat { padding: 18px 20px; background: rgba(255,255,255,.07); border-left: 3px solid rgba(255,255,255,.1); text-decoration: none; display: block; transition: background .15s, border-color .15s; }
@@ -437,6 +443,89 @@
     .footer-bottom .footer-admin { font-size: .72rem; }
     @media (max-width: 991px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
     @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════════════════════════════════
+   LINK & BUTTON FOCUS STATES — sitewide
+   QA link audit: every link/CTA below previously relied solely on the
+   browser's unmodified default focus ring. The one existing exception,
+   body.s-lg-guide-body .accordion-button:focus-visible (a 2px teal
+   outline), is the precedent this extends. A generic default ring is
+   unverified for 1.4.11 contrast against this site's navy/teal/gold
+   surfaces, so each group below gets an outline color proven (by the
+   brand tokens already defined above) to read against its own
+   background. outline-offset is -2px (inset) throughout, same choice
+   already made for the accordion button, so a ring on a tightly
+   packed list item (dropdown/mobile-nav rows) can't bleed into its
+   neighbor.
+   ═══════════════════════════════════════════════════════════════════ */
+/* Light/white surfaces → teal-action outline */
+.csp-nav-link:focus-visible,
+.csp-btn-ghost:focus-visible,
+.csp-btn-primary:focus-visible,
+.csp-dropdown-item:focus-visible,
+.csp-mega-link:focus-visible,
+.csp-sub-link:focus-visible,
+.csp-sub-dropdown-item:focus-visible,
+.csp-sub-mobile-link:focus-visible,
+.csp-sub-mobile-dropdown-item:focus-visible,
+.service-links a:focus-visible,
+.popular-item:focus-visible,
+.ne-card-link:focus-visible,
+.csp-navbar-embed-link:focus-visible,
+.hero-quick-tile:focus-visible,
+#s-lg-guide-tabs .nav-link:focus-visible,
+#s-lg-guide-tabs .list-group-item a:focus-visible,
+#s-lg-guide-tabs .dropdown-item a:focus-visible,
+body.s-lg-guide-body .btn-outline-secondary:focus-visible {
+  outline: 2px solid var(--csp-teal-action);
+  outline-offset: -2px;
+}
+
+/* Navy/dark surfaces → gold outline (already the brand's "active/
+   accent" signal in nav underlines and active states) */
+.footer-links a:focus-visible,
+.footer-contact-item a:focus-visible,
+.footer-social a:focus-visible,
+.footer-bottom a:focus-visible,
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item a:focus-visible,
+.feature-bar-learn:focus-visible,
+.audience-item:focus-visible,
+.hero-cta-ghost:focus-visible,
+.hero-stat:focus-visible,
+.hero-alt-link:focus-visible,
+.more-card-link:focus-visible,
+.csp-sub-nav-band .csp-sub-link:focus-visible,
+.csp-sub-footer-links a:focus-visible,
+.csp-sub-footer-bottom a:focus-visible,
+.cta-navy:focus-visible,
+.accent-navy .csp-sub-cta:focus-visible,
+.accent-navy .csp-sub-mobile-cta:focus-visible,
+.accent-navy .hero-cta-primary:focus-visible,
+body.s-lg-guide-body .btn-primary:focus-visible {
+  outline: 2px solid var(--csp-gold);
+  outline-offset: -2px;
+}
+
+/* Gold-background CTAs → navy outline (gold-on-gold would be invisible) */
+.cta-gold:focus-visible,
+.feature-bar-cta:focus-visible,
+.accent-gold .hero-cta-primary:focus-visible,
+.accent-gold .csp-sub-cta:focus-visible,
+.accent-gold .csp-sub-mobile-cta:focus-visible,
+body.s-lg-guide-body .btn-accent:focus-visible {
+  outline: 2px solid var(--csp-navy);
+  outline-offset: -2px;
+}
+
+/* Teal-action-background CTAs → white outline (same pairing already
+   proven for text: 4.86:1, see the brand tokens' text-safe note above) */
+.cta-teal:focus-visible,
+.accent-teal .hero-cta-primary:focus-visible,
+.accent-teal .csp-sub-cta:focus-visible,
+.accent-teal .csp-sub-mobile-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
 
 /* ── LibGuides native guide title bar / breadcrumb ───────────────────
    Previously hidden sitewide, unconditionally (QA-009 flagged this as
@@ -1135,6 +1224,39 @@ body.s-lg-guide-body h5:not([class]) {
 body.s-lg-guide-body h6:not([class]) {
   font-size: 1rem !important;
   font-weight: 500 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   IN-CONTENT LINKS — generic baseline for a plain <a> typed into guide
+   body text with no class of its own (any link already using one of
+   the site's own component classes, e.g. .cta-teal, is already styled
+   and exempt here -- same :not([class]) logic as the heading reset
+   above). Without this, a plain link fell through to Bootstrap's
+   un-overridden default (#0d6efd) -- not a brand color, and right at
+   the AA contrast floor with no margin. Uses the teal-action text-safe
+   token (already proven elsewhere at >=4.86:1) and keeps the
+   underline Bootstrap already applies, satisfying 1.4.1 without
+   relying on color alone. QA link audit, 2026-12 -- see tools/
+   style-guide.html's Links section for the copy-paste reference.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body a:not([class]) {
+  color: var(--csp-teal-action);
+  text-decoration: underline;
+  text-decoration-color: rgba(0,127,123,.4);
+  text-underline-offset: 2px;
+  transition: color .12s, text-decoration-color .12s;
+}
+body.s-lg-guide-body a:not([class]):visited {
+  color: var(--csp-teal-action) !important;
+}
+body.s-lg-guide-body a:not([class]):hover {
+  color: var(--csp-teal-action-hover);
+  text-decoration-color: currentColor;
+}
+body.s-lg-guide-body a:not([class]):focus-visible {
+  outline: 2px solid var(--csp-teal-action);
+  outline-offset: 2px;
+  text-decoration-color: currentColor;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
