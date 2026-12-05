@@ -3,18 +3,9 @@
   "state": "default",
   "axeVersion": "4.9.1",
   "scanDate": "2026-12-05",
-  "note": "Post-fix consolidated rescan (Phase 5 closing step), run against the LIVE site on branch a11y/wcag21aa-remediation. See audits/after/SUMMARY.md for the deployment-gap explanation — T-01 and T-04 are fixed and committed but not yet deployed, so they still appear here.",
-  "counts": { "violations": 2, "incomplete": 2, "passes": 30, "inapplicable": 32 },
+  "note": "POST-DEPLOY rescan (Phase 5 closing step). CSS fix pushed to `updates` (Amplify redeployed) and footer-social.html pasted into LibGuides Admin by the user.",
+  "counts": { "violations": 1, "incomplete": 1, "passes": 30, "inapplicable": 32 },
   "violations": [
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "wcag": ["wcag2aa"],
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "affected": 18,
-      "example": "div:nth-child(2) > .footer-links > li:nth-child(1) > a",
-      "status": "T-01 — fixed on branch (commit c58491a), not yet deployed. Confirmed live computed color still teal-action; fix restores white via :not(footer a)."
-    },
     {
       "id": "image-alt",
       "impact": "critical",
@@ -22,28 +13,20 @@
       "help": "Images must have alternate text",
       "affected": 1,
       "example": ".onesearch-ra-sprite",
-      "status": "T-03 — vendor-owned (confirmed via grep: not in this repo). Nothing to fix here; filed with Springshare/Ex Libris per the triage row."
+      "status": "T-03 — vendor-owned (confirmed via grep: not in this repo). Nothing to fix here."
     }
   ],
   "incomplete": [
-    {
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "wcag": ["wcag2a"],
-      "help": "Elements must only use permitted ARIA attributes",
-      "affected": 1,
-      "example": ".footer-social",
-      "status": "T-04 — fixed on branch (commit 143d938), not yet deployed. Confirmed live element is still a <div>."
-    },
     {
       "id": "color-contrast",
       "impact": "serious",
       "wcag": ["wcag2aa"],
       "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
       "affected": 3,
-      "breakdown": "Confirmed via node target list: #s-ui-cc-msg (1, new/vendor cookie banner — see home.json) + .onesearch-ra-promo and .onesearch-ra-promo > strong (2, T-05's mba portion, vendor-owned per T-03/T-05).",
+      "breakdown": "#s-ui-cc-msg (1, vendor cookie banner) + .onesearch-ra-promo and .onesearch-ra-promo > strong (2, T-05's mba portion, vendor OneSearch widget).",
       "example": "#s-ui-cc-msg",
-      "status": "No action needed — vendor-owned (.onesearch-ra-promo) and vendor platform chrome (#s-ui-cc-msg), not a regression."
+      "status": "No action needed — both vendor-owned, not in this repo."
     }
-  ]
+  ],
+  "result": "T-01 (footer link contrast) is fully resolved — no longer in violations. T-04 (footer-social aria-label) is fully resolved — no longer in incomplete."
 }
