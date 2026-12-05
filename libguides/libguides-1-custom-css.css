@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM CSS
-   Version: 31
+   Version: 32
 
    DEV PHASE (current): this file is NOT pasted into Admin. It's loaded
    directly via <link> in libguides-3-header-html.html from this repo's
@@ -1238,22 +1238,39 @@ body.s-lg-guide-body h6:not([class]) {
    underline Bootstrap already applies, satisfying 1.4.1 without
    relying on color alone. QA link audit, 2026-12 -- see tools/
    style-guide.html's Links section for the copy-paste reference.
+
+   WCAG 2.1 AA fix, 2026-12: excludes `footer a` as well as `[class]`.
+   A footer's own <a> tags are written unclassed too (they're styled
+   via their .footer-links/.csp-sub-footer-links ANCESTOR, not a class
+   on the <a> itself -- same pattern on the system footer and every
+   subsite footer), so this rule's (0,2,2) specificity was beating
+   .footer-links a's (0,1,1) regardless of source order, turning every
+   footer link teal-on-navy (2.78:1) instead of white (~5.1:1).
+   Confirmed live on the mba/contact guides (axe-core, this pass) --
+   see audits/triage.md T-01 and audits/baseline/mba.json for the
+   root-cause trace. `:not(footer a)` rather than scoping to
+   #s-lg-guide-main: the GUIDE CONTENT BOXES note above already found
+   that id doesn't reach a guide's sidebar content, so scoping to it
+   here would under-cover guide pages with a sidebar the same way.
+   Checked every subsite footer (cic, tutoring; writing's isn't built
+   yet) -- all use a real <footer> element, so this covers them too
+   even though none has a confirmed live URL to verify against yet.
    ═══════════════════════════════════════════════════════════════════ */
-body.s-lg-guide-body a:not([class]) {
+body.s-lg-guide-body a:not([class]):not(footer a) {
   color: var(--csp-teal-action);
   text-decoration: underline;
   text-decoration-color: rgba(0,127,123,.4);
   text-underline-offset: 2px;
   transition: color .12s, text-decoration-color .12s;
 }
-body.s-lg-guide-body a:not([class]):visited {
+body.s-lg-guide-body a:not([class]):not(footer a):visited {
   color: var(--csp-teal-action) !important;
 }
-body.s-lg-guide-body a:not([class]):hover {
+body.s-lg-guide-body a:not([class]):not(footer a):hover {
   color: var(--csp-teal-action-hover);
   text-decoration-color: currentColor;
 }
-body.s-lg-guide-body a:not([class]):focus-visible {
+body.s-lg-guide-body a:not([class]):not(footer a):focus-visible {
   outline: 2px solid var(--csp-teal-action);
   outline-offset: 2px;
   text-decoration-color: currentColor;
