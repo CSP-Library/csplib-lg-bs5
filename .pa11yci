@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "timeout": 30000,
+    "wait": 500,
+    "runners": ["axe"],
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox"]
+    }
+  },
+  "urls": [
+    "http://localhost:8080/audits/harness/home.html",
+    "http://localhost:8080/audits/harness/cic.html",
+    "http://localhost:8080/audits/harness/writing.html",
+    "http://localhost:8080/working/tutoring-preview.html"
+  ]
+}

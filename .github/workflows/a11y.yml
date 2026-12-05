@@ -1,0 +1,65 @@
+name: Accessibility regression gate
+
+# This repo has no build step (see CLAUDE.md -- every libguides/ and
+# subsites/ file is a static LibGuides Admin paste target). This workflow
+# exists only to catch WCAG 2.1 AA regressions before merge, by serving
+# the repo root as plain static files and running pa11y-ci (axe runner)
+# against the local harness pages in audits/harness/ and
+# working/tutoring-preview.html -- each one assembles the real,
+# currently-checked-out system header/footer/CSS/JS plus that
+# subsite's/the homepage's real content files at runtime via same-origin
+# fetch(), so this gate reflects the PR's actual changes, not whatever is
+# already deployed.
+#
+# Known scope gap: mba/contact (and every other guide page) render
+# LibGuides-native, content-managed guide boxes this repo doesn't author
+# -- there's no local harness for those, and there can't be one without
+# recreating LibGuides' own templating. What IS covered for them is the
+# shared system header/footer/CSS/JS, since every harness here loads the
+# same files those pages do. See audits/stack.md and
+# audits/interaction-checks.md for the rest of this audit's tooling notes.
+
+on:
+  pull_request:
+    paths:
+      - 'libguides/**'
+      - 'subsites/**'
+      - 'working/tutoring-preview.html'
+      - 'audits/harness/**'
+      - '.pa11yci'
+      - '.htmlvalidate.json'
+      - 'package.json'
+      - '.github/workflows/a11y.yml'
+  push:
+    branches: [updates]
+
+jobs:
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install CI tooling
+        run: npm install
+
+      - name: Lint HTML (html-validate)
+        run: npm run lint:html
+
+      - name: Serve the repo root statically
+        run: python3 -m http.server 8080 &
+
+      - name: Wait for the local server
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8080/ > /dev/null && exit 0
+            sleep 1
+          done
+          echo "Local server never came up" >&2
+          exit 1
+
+      - name: Run pa11y-ci (axe runner, WCAG 2.1 AA scope)
+        run: npm run a11y:ci
