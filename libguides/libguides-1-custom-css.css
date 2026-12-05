@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM CSS
-   Version: 32
+   Version: 33
 
    DEV PHASE (current): this file is NOT pasted into Admin. It's loaded
    directly via <link> in libguides-3-header-html.html from this repo's
@@ -407,7 +407,7 @@
     .ne-card-link { font-family: var(--font-display); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--csp-navy-60); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color .15s; }
     .ne-card-link:hover { color: var(--csp-navy); }
     .ne-card-body { padding: 20px 0 0; min-height: 160px; }
-    .ne-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; text-align: center; color: var(--csp-navy-40); }
+    .ne-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; text-align: center; color: var(--csp-navy-60); } /* WCAG 1.4.3 (T-02): was --csp-navy-40 (#7a8faa, 3.01:1 on --csp-page-bg) -- navy-60 is 5.26:1, already an approved token used elsewhere on this page (.ne-card-link) */
     .ne-placeholder i { font-size: 2rem; margin-bottom: 8px; opacity: .35; }
     .ne-placeholder p { font-size: .8rem; margin: 0; line-height: 1.5; }
     .ne-placeholder code { font-size: .72rem; background: var(--csp-navy-10); color: var(--csp-navy-60); padding: 2px 6px; border-radius: 3px; }
