@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIC subsite — local a11y harness (not a paste target)</title>
+
+<!-- NOT a LibGuides paste target. Same pattern as
+     working/tutoring-preview.html: assembles the real repo files at
+     runtime via same-origin fetch, so it can't drift out of sync with
+     what's actually in the repo. Built for the WCAG 2.1 AA audit
+     because no live URL for the redesigned CIC guide is recorded
+     anywhere in this repo (see audits/stack.md) — cic/home is the old,
+     non-migrated production guide. Serve the repo root locally
+     (e.g. `python3 -m http.server` from the repo root) and open
+     /audits/harness/cic.html. -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="/libguides/libguides-1-custom-css.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="csp-backdrop" id="cspBackdrop" aria-hidden="true"></div>
+<div id="system-header">Loading system header…</div>
+<div id="subsite-header">Loading subsite header…</div>
+<div id="subsite-hero">Loading hero…</div>
+<div id="s-lg-guide-main" style="padding:32px 16px">
+  <!-- Mimics a real LibGuides box's wrapper classes, same reason as
+       the tutoring harness: site-wide .s-lib-box rules expect it. -->
+  <div class="s-lib-box s-lib-box-std" style="max-width:900px;margin:0 auto">
+    <h2 class="s-lib-box-title">Harness placeholder content</h2>
+    <div class="s-lib-box-content">
+      <p>This box exists only so the page has some scrollable main content below the hero — the real CIC guide's homepage boxes aren't part of this repo (they're native LibGuides guide boxes, content-managed).</p>
+    </div>
+  </div>
+</div>
+<div id="subsite-footer">Loading footer…</div>
+
+<script>
+async function loadInto(id, path) {
+  const res = await fetch(path);
+  const html = await res.text();
+  document.getElementById(id).outerHTML = html;
+}
+(async () => {
+  await Promise.all([
+    loadInto('system-header', '/libguides/libguides-3-header-html.html'),
+    loadInto('subsite-header', '/subsites/cic/group/header.html'),
+    loadInto('subsite-hero', '/subsites/cic/guide/hero.html'),
+    loadInto('subsite-footer', '/subsites/cic/group/footer.html'),
+  ]);
+  const jsRes = await fetch('/libguides/libguides-2-custom-js.js');
+  let jsText = await jsRes.text();
+  // Same reason as the tutoring harness: strip the <script> wrapper
+  // via concatenation, not as a literal substring, so this file's own
+  // parser doesn't truncate its own inline script on the closing tag.
+  const openTag = '<' + 'script>';
+  const closeTag = '<' + '/' + 'script>';
+  jsText = jsText.trim();
+  if (jsText.startsWith(openTag)) jsText = jsText.slice(openTag.length);
+  if (jsText.endsWith(closeTag)) jsText = jsText.slice(0, -closeTag.length);
+  const script = document.createElement('script');
+  script.textContent = jsText;
+  document.body.appendChild(script);
+  document.dispatchEvent(new Event('DOMContentLoaded'));
+})();
+</script>
+
+</body>
+</html>
