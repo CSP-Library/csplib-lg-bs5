@@ -1,0 +1,44 @@
+{
+  "url": "https://library.csp.edu/bs5home?bs5=1",
+  "state": "default",
+  "axeVersion": "4.9.1",
+  "scanDate": "2026-12-05",
+  "note": "Post-fix consolidated rescan (Phase 5 closing step), run against the LIVE site on branch a11y/wcag21aa-remediation. See audits/after/SUMMARY.md — the live site still serves pre-fix CSS/HTML because this repo's CSS only auto-deploys from the `updates` branch (Amplify) and HTML files require a manual paste into LibGuides Admin; neither happens from a feature branch. T-01/T-02/T-04 are therefore still visible here even though they are fixed and committed. Confirmed correct via isolated verification instead (iframe sandbox for T-01, direct diff/getComputedStyle for T-02/T-04) — see audits/triage.md.",
+  "counts": { "violations": 1, "incomplete": 2, "passes": 30, "inapplicable": 32 },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "affected": 20,
+      "breakdown": "2 nodes are .ne-placeholder text (T-02), 18 nodes are .footer-links/.footer-contact-item/.footer-bottom links (T-01) -- axe groups all violations of one rule id into a single entry; confirmed by listing cc.nodes.map(n => n.target[0]) directly. The Phase 2 baseline's compact summary format mis-recorded all 20 as .ne-placeholder (see audits/triage.md T-02 correction).",
+      "example": ".ne-card:nth-child(1) > .ne-card-body > .ne-placeholder > p",
+      "status": {
+        "T-02 (2 nodes)": "Fixed on branch (commit 410fd8a), not yet deployed. Confirmed live computed color is still #7a8faa/rgb(122,143,170) (pre-fix); fix changes it to --csp-navy-60 (#4A6889, 5.26:1).",
+        "T-01 (18 nodes)": "Fixed on branch (commit c58491a), not yet deployed. Confirmed live computed color on .footer-links a is still rgb(0,127,123) (teal-action, pre-fix); fix restores white (~5.1:1) via :not(footer a)."
+      }
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "wcag": ["wcag2a"],
+      "help": "Elements must only use permitted ARIA attributes",
+      "affected": 1,
+      "example": ".footer-social",
+      "status": "T-04 — fixed on branch (commit 143d938), not yet deployed. Confirmed live element is still a <div> (pre-fix, tagName check); fix changes it to <nav>, which permits aria-label natively."
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
+      "affected": 23,
+      "breakdown": "22 nodes are the T-05 hero-eyebrow group (already manually verified, no fix needed — see audits/triage.md T-05), 1 node is #s-ui-cc-msg (new, see below).",
+      "example": "#s-ui-cc-msg",
+      "status": "The #s-ui-cc-msg portion is new vs. the Phase 2 baseline — NOT a regression from our work. It's LibGuides' own native cookie-consent banner (confirmed via grep: not present anywhere in this repo), same vendor-chrome bucket as T-03. It only appeared because this fresh browser session hadn't yet dismissed the consent banner the way the Phase 2 scan's session had."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "url": "https://library.csp.edu/about/contact?bs5=1",
+  "state": "default",
+  "axeVersion": "4.9.1",
+  "scanDate": "2026-12-05",
+  "note": "Post-fix consolidated rescan (Phase 5 closing step), run against the LIVE site on branch a11y/wcag21aa-remediation. See audits/after/SUMMARY.md for the deployment-gap explanation — T-01 and T-04 are fixed and committed but not yet deployed, so they still appear here.",
+  "counts": { "violations": 1, "incomplete": 2, "passes": 28, "inapplicable": 34 },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "affected": 18,
+      "example": "div:nth-child(2) > .footer-links > li:nth-child(1) > a",
+      "status": "T-01 — fixed on branch (commit c58491a), not yet deployed. Confirmed live computed color still teal-action; fix restores white via :not(footer a)."
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "wcag": ["wcag2a"],
+      "help": "Elements must only use permitted ARIA attributes",
+      "affected": 1,
+      "example": ".footer-social",
+      "status": "T-04 — fixed on branch (commit 143d938), not yet deployed. Confirmed live element is still a <div>."
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
+      "affected": 1,
+      "example": "#s-ui-cc-msg",
+      "status": "New vs. baseline — vendor cookie-consent banner (see home.json), not a regression. No .hero on this page so no T-05 overlap here."
+    }
+  ]
+}
