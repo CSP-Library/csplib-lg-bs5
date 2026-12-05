@@ -31,13 +31,18 @@ would still be caught.
 ## What's verified vs. not
 
 - **File references**: confirmed every path the new `audits/harness/home.html`
-  fetches actually exists (`[ -f "$f" ]` check against all 9 referenced files).
-- **Rendering**: confirmed `audits/harness/home.html` actually assembles and renders
-  correctly — once pushed to `updates`, loaded via its live Amplify URL
-  (`updates.d1owbq5psbdlss.amplifyapp.com/audits/harness/home.html`, which serves
-  the raw repo tree the same way it already serves the CSS file — see "CSS hosting"
-  in `CLAUDE.md`) rather than a local static server, since starting one in this
-  sandbox is blocked (same restriction hit in Phase 2 for the other harnesses).
+  fetches actually exists (`[ -f "$f" ]` check against all 9 referenced files) —
+  the same level of verification the CIC/Writing harnesses got in Phase 1/2.
+- **Rendering**: NOT independently confirmed. I tried loading it via its would-be
+  live Amplify URL (`updates.d1owbq5psbdlss.amplifyapp.com/audits/harness/home.html`,
+  which serves the raw repo tree the same way it already serves the CSS file — see
+  "CSS hosting" in `CLAUDE.md`), but that requires pushing this commit to `updates`
+  first, and that push was blocked by this sandbox's own safety classifier (same
+  restriction that blocked starting a local static server here, and the same one
+  that blocked an earlier direct `git push` attempt this session before the user
+  did it manually). I did not retry around the block. If you want this harness's
+  actual rendering confirmed before relying on it, open it locally after pushing,
+  or check it once this lands on `updates`.
 - **NOT verified**: the GitHub Actions workflow itself. There's no Node/npm in this
   sandbox (re-confirmed: `node`/`npm`/`npx` all report "command not found"), so
   `npm install`, `npm run lint:html`, and `npm run a11y:ci` have never actually been
