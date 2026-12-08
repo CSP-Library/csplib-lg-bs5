@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM CSS
-   Version: 34
+   Version: 35
 
    DEV PHASE (current): this file is NOT pasted into Admin. It's loaded
    directly via <link> in libguides-3-header-html.html from this repo's
@@ -415,7 +415,10 @@
     .ne-placeholder i { font-size: 2rem; margin-bottom: 8px; opacity: .35; }
     .ne-placeholder p { font-size: .8rem; margin: 0; line-height: 1.5; }
     .ne-placeholder code { font-size: .72rem; background: var(--csp-navy-10); color: var(--csp-navy-60); padding: 2px 6px; border-radius: 3px; }
-    @media (max-width: 767px) { .news-events-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) {
+      .news-events-grid { grid-template-columns: 1fr; }
+      .ne-card:not(:first-child) { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,48,85,.12); padding-top: 24px; margin-top: 24px; }
+    }
 
     /* ── Footer ────────────────────────────────────────────────── */
     .site-footer { background: var(--csp-navy); color: rgba(255,255,255,.7); padding: 64px 0 0; font-family: var(--font-body); }
