@@ -2,7 +2,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM JS
    LibGuides Admin → System Settings → Look & Feel → Custom JS/CSS → Custom JS
-   Version: 1
+   Version: 5
 
    INSTRUCTIONS:
    Paste the entire contents of this file into the Custom JS field,
@@ -153,6 +153,81 @@ document.addEventListener('DOMContentLoaded', function () {
         if (openItem) closeNow(openItem);
       }, { passive: true });
     })();
+
+  /* ─── Guide sidebar nav — aria-current + mobile collapse toggle ─────
+     LibGuides marks the current guide page with class="active" on its
+     #s-lg-guide-tabs nav-item/nav-link, which is enough for the visual
+     treatment but gives screen reader users no indication of which
+     page they're on — CSS can't add a missing attribute, so this is
+     the one piece of the sidebar-nav redesign that has to be JS, not
+     CSS. Scoped to #s-lg-guide-tabs specifically so it never touches
+     the system nav's own (unrelated) .active classes elsewhere.
+
+     Also builds the mobile collapse toggle button — it doesn't exist
+     in LibGuides' markup, and needs the current page's own name as its
+     label (e.g. "Find Sources"), which CSS has no way to read. Hidden
+     above the breakpoint, shown and made functional below it via CSS
+     (libguides-1-custom-css.css, "Mobile collapse"). */
+  (function () {
+    var tabs = document.getElementById('s-lg-guide-tabs');
+    if (!tabs) return;
+    var navUl = tabs.querySelector('.nav.nav-pills');
+    var current = navUl ? navUl.querySelector('.nav-item.active > .nav-link') : null;
+    if (current) current.setAttribute('aria-current', 'page');
+    if (!navUl || !current) return;
+
+    var label = current.textContent.trim();
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'csp-guide-nav-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span>' + label + '</span>' +
+      '<svg class="csp-guide-nav-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true">' +
+      '<path d="M2.5 5l4.5 4.5L11.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    navUl.parentNode.insertBefore(btn, navUl);
+    /* Only now does the CSS's mobile max-height collapse actually
+       apply (see "Mobile collapse" in libguides-1-custom-css.css) --
+       the button that can open it again exists at this exact point
+       and not a moment before. Without this class present, the list
+       stays fully visible on mobile regardless of viewport width,
+       which is the deliberate fallback, not a bug. */
+    navUl.classList.add('csp-js-collapsible');
+
+    btn.addEventListener('click', function () {
+      var isOpen = navUl.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  })();
+
+  /* ─── Brightspace/D2L iframe embedding — relocate secondary sidebar
+     content below main content ────────────────────────────────────
+     Guides get embedded via iframe in Brightspace, which constrains
+     width enough to trigger LibGuides' own Bootstrap grid (col-md-3/
+     col-md-9) to stack. Since the sidebar column comes first in the
+     DOM, anything a guide owner places after the page nav there (e.g.
+     "Help with Citations", "Magazines" — confirmed live as the second
+     child of #s-lg-guide-tabs, a div.s-lg-row.margin-top-med sibling
+     of the nav <ul>) renders above the actual guide content in the
+     cramped iframe. The nav itself stays put — short enough now (with
+     its own collapse toggle) not to need moving.
+
+     Scoped to real iframe embedding (window.self !== window.top), not
+     any viewport width, so a normal narrow phone browser is
+     untouched. Moves whatever isn't the toggle button or the nav list
+     itself, rather than targeting specific box IDs, so this keeps
+     working no matter what a guide owner adds to or removes from that
+     sidebar later. */
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('csp-embedded');
+    var sideTabs = document.getElementById('s-lg-guide-tabs');
+    var mainCol = document.querySelector('.row > .col-md-9');
+    if (sideTabs && mainCol) {
+      Array.prototype.filter.call(sideTabs.children, function (el) {
+        return !el.classList.contains('csp-guide-nav-toggle') &&
+          !(el.tagName === 'UL' && el.classList.contains('nav-pills'));
+      }).forEach(function (el) { mainCol.appendChild(el); });
+    }
+  }
 
 }); /* end DOMContentLoaded */
 

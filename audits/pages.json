@@ -1,0 +1,133 @@
+[
+  {
+    "url": "https://library.csp.edu/bs5home?bs5=1",
+    "template": "home",
+    "source": [
+      "libguides/libguides-3-header-html.html",
+      "libguides/libguides-4-footer-html.html",
+      "libguides/libguides-5-box1-hero.html",
+      "libguides/libguides-5-box2-core-services.html",
+      "libguides/libguides-5-box3-audience-selector.html",
+      "libguides/libguides-5-box4-more-at-library.html",
+      "libguides/libguides-5-box5-popular-resources.html",
+      "libguides/libguides-5-box6-news-events.html",
+      "libguides/libguides-1-custom-css.css",
+      "libguides/libguides-2-custom-js.js"
+    ],
+    "states": [
+      "open Find Resources desktop dropdown",
+      "open Services desktop dropdown",
+      "open About desktop dropdown",
+      "open mobile nav toggle",
+      "open mobile nav Find Resources sub-panel",
+      "submit OneSearch with empty input",
+      "submit OneSearch with a query (Enter and button click both)",
+      "dismiss cookie consent banner",
+      "focus audience-selector cards via keyboard"
+    ],
+    "notes": "Confirmed live 2026-12-05. Primary dev preview page; most representative of the redesign as a whole.",
+    "scan_method": "axe-core (CDN-injected) + manual Phase 6 interaction checks"
+  },
+  {
+    "url": "https://library.csp.edu/mba?bs5=1",
+    "template": "guide-detail (sidebar nav + tabbed content boxes)",
+    "source": [
+      "libguides/libguides-3-header-html.html",
+      "libguides/libguides-4-footer-html.html",
+      "libguides/libguides-1-custom-css.css",
+      "libguides/libguides-2-custom-js.js"
+    ],
+    "states": [
+      "open Find Resources / Services / About dropdowns (same header as home)",
+      "navigate left sidebar sub-nav via keyboard",
+      "activate OneSearch box on this guide",
+      "open mobile nav toggle"
+    ],
+    "notes": "Confirmed live 2026-12-05. Native LibGuides guide content (sidebar, tabs, breadcrumb) is platform-owned/content-managed (owner: content or vendor) — only the system header/footer/CSS/JS layered on top are code-fixable here. Representative of the many ordinary research-guide pages across the site.",
+    "scan_method": "axe-core (CDN-injected) + manual Phase 6 interaction checks"
+  },
+  {
+    "url": "https://library.csp.edu/about/contact?bs5=1",
+    "template": "guide-detail (simple content, no tabs)",
+    "source": [
+      "libguides/libguides-3-header-html.html",
+      "libguides/libguides-4-footer-html.html",
+      "libguides/libguides-1-custom-css.css",
+      "libguides/libguides-2-custom-js.js"
+    ],
+    "states": [
+      "open header dropdowns",
+      "keyboard-navigate sidebar sub-nav (Phone/Email/Address)",
+      "activate 'Chat with a Librarian' side tab (third-party widget, vendor-owned)"
+    ],
+    "notes": "Confirmed live 2026-12-05. Closest available stand-in for a 'contact/form' template; it is a contact-info page, not a literal form. No literal HTML form found live under this redesign to audit directly.",
+    "scan_method": "axe-core (CDN-injected) + manual Phase 6 interaction checks"
+  },
+  {
+    "url": "https://library.csp.edu/this-page-does-not-exist-404-test",
+    "template": "404",
+    "source": [],
+    "states": [],
+    "notes": "Confirmed live 2026-12-05. LibGuides' own default 404 page — no custom header/footer/CSS/JS from this repo applies, and it isn't reachable via ?bs5=1 (no guide to attach the toggle to). Vendor/platform page: nothing here is code-fixable. Logged as out of scope, owner: vendor.",
+    "scan_method": "none — out of scope (vendor page)"
+  },
+  {
+    "url": "https://library.csp.edu/cic/home?bs5=1",
+    "template": "subsite (CIC) — BROKEN when forced",
+    "source": [
+      "subsites/cic/group/header.html",
+      "subsites/cic/group/footer.html",
+      "subsites/cic/guide/hero.html"
+    ],
+    "states": [],
+    "notes": "Confirmed live 2026-12-05: renders a blank page with a wide horizontal scrollbar. This is the OLD, non-migrated production CIC guide (CLAUDE.md: the real redesigned CIC guide is a separate dev Group/guide whose URL isn't recorded anywhere in this repo or docs, and this session has no LibGuides Admin access to look it up). Logged as a finding, NOT used as a representative page for the triage/remediation phases until a real URL or local repro is available. No axe-core scan run (page doesn't render). See audits/triage.md.",
+    "scan_method": "none — broken render, logged as a finding only"
+  },
+  {
+    "url": "local-harness: audits/harness/cic.html",
+    "template": "subsite (CIC) — local harness (no live URL known)",
+    "source": [
+      "subsites/cic/group/header.html",
+      "subsites/cic/group/footer.html",
+      "subsites/cic/guide/hero.html",
+      "libguides/libguides-1-custom-css.css",
+      "libguides/libguides-2-custom-js.js"
+    ],
+    "states": [
+      "open CIC subsite nav dropdowns (desktop + mobile)",
+      "open 'Get Support' CTA",
+      "verify system-wide header Hours/Get Help CTAs are hidden per CLAUDE.md's subsite-cic rule"
+    ],
+    "notes": "Built this pass, following the pattern already established by working/tutoring-preview.html, since no live URL is known. Manual review + screenshots only (no local static server permission in this session — see audits/stack.md Scan methodology).",
+    "scan_method": "manual review + screenshots only"
+  },
+  {
+    "url": "local-harness: audits/harness/writing.html",
+    "template": "subsite (Writing Center) — local harness, partial",
+    "source": [
+      "subsites/writing/header.html"
+    ],
+    "states": [
+      "open Writing Center nav dropdowns (desktop + mobile)"
+    ],
+    "notes": "footer.html and hero.html don't exist yet for this subsite (per CLAUDE.md Subsite Status table) — harness covers header only. Manual review + screenshots only (see audits/stack.md Scan methodology).",
+    "scan_method": "manual review + screenshots only"
+  },
+  {
+    "url": "local-harness: working/tutoring-preview.html",
+    "template": "subsite (Tutoring Support) — existing local harness",
+    "source": [
+      "subsites/tutoring/group/header.html",
+      "subsites/tutoring/group/footer.html",
+      "subsites/tutoring/guide/hero.html",
+      "subsites/tutoring/guide/compare-services.html"
+    ],
+    "states": [
+      "open Tutoring subsite nav dropdowns (desktop + mobile)",
+      "open hero quick-link tiles",
+      "keyboard-navigate compare-services box"
+    ],
+    "notes": "Already exists in the repo; reused as-is rather than rebuilt. Manual review + screenshots only (see audits/stack.md Scan methodology).",
+    "scan_method": "manual review + screenshots only"
+  }
+]

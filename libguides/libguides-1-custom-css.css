@@ -1,16 +1,25 @@
-<style>
 /* ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — CUSTOM CSS
-   LibGuides Admin → System Settings → Look & Feel → Custom JS/CSS → Custom CSS
-   Version: 2
+   Version: 35
 
-   INSTRUCTIONS:
-   1. Paste the entire contents of this file into the Custom CSS field,
-      including the opening and closing style tags — LibGuides does NOT
-      wrap this field automatically; the tags must be pasted in manually.
-   2. External dependencies (Bootstrap 5, Bootstrap Icons, Google Fonts)
-      are loaded via link tags in libguides-3-header-html.html — do NOT
-      add @import rules here, as LibGuides may strip them.
+   DEV PHASE (current): this file is NOT pasted into Admin. It's loaded
+   directly via <link> in libguides-3-header-html.html from this repo's
+   own Amplify deploy — see "CSS hosting" in CLAUDE.md. That's also why
+   it has no <style>/</style> wrapper right now: a linked stylesheet
+   must be pure CSS, and a leading <style> tag with no clean boundary
+   before the :root{} block right after it causes browsers to discard
+   the entire :root block as part of one broken rule — confirmed live
+   (2026-11), it's what silently dropped every color/font/spacing token
+   sitewide while leaving hardcoded-value rules intact.
+
+   TO REVERT TO THE ADMIN-PASTE METHOD: add <style> as a new first line
+   and </style> as a new last line, then paste the whole file into
+   Admin → System Settings → Look & Feel → Custom JS/CSS → Custom CSS
+   (LibGuides does not add this wrapper automatically).
+
+   External dependencies (Bootstrap 5, Bootstrap Icons, Google Fonts)
+   are loaded via link tags in libguides-3-header-html.html — do NOT
+   add @import rules here, as LibGuides may strip them.
    ═══════════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════
@@ -49,6 +58,16 @@
       --csp-sub-height:  56px;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    /* Sitewide horizontal scrollbar fix: every full-bleed section
+       (.s-lg-box-wrapper-hero, used by the hero and any other
+       edge-to-edge box) sizes itself with 100vw, which includes the
+       vertical scrollbar's own width — wider than the actual visible
+       viewport whenever a vertical scrollbar is present (i.e. on
+       every normal page). That overflow is meant to bleed off-screen,
+       but without this it manifests as a real, scrollable horizontal
+       scrollbar instead. Needs overflow-x:hidden on BOTH html and
+       body — confirmed live that html alone doesn't suppress it. */
+    html, body { overflow-x: hidden; }
     html { scroll-behavior: smooth; }
     /* QA-005: keep skip-link landings clear of the sticky navbar */
     #s-lg-guide-main { scroll-margin-top: calc(var(--csp-nav-height) + 16px); }
@@ -97,7 +116,11 @@
     .csp-backdrop.is-shown { display: block; }
     .csp-backdrop.is-visible { opacity: 1; }
     .csp-btn-ghost, .csp-btn-primary { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: .8rem; font-weight: 600; padding: 6px 13px; border-radius: 4px; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
-    .csp-btn-ghost { background: transparent; color: var(--csp-navy) !important; border: 1.5px solid var(--csp-navy-20); }
+    /* T-07 (WCAG 1.4.11): border was the only visual boundary on this
+       transparent-background button; --csp-navy-20 only gave 1.89:1
+       against the white navbar, under the 3:1 non-text-contrast floor.
+       Bumped one tint darker to --csp-navy-40 (3.31:1). */
+    .csp-btn-ghost { background: transparent; color: var(--csp-navy) !important; border: 1.5px solid var(--csp-navy-40); }
     .csp-btn-ghost:hover { background: var(--csp-gray); border-color: var(--csp-navy-80); }
     .csp-btn-primary { background: var(--csp-navy); color: #fff !important; border: 1.5px solid transparent; }
     .csp-btn-primary:hover { background: var(--csp-navy-80); }
@@ -127,14 +150,26 @@
     .hero-heading { font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 800; line-height: .96; letter-spacing: .01em; text-transform: uppercase; color: #fff; margin: 0 0 20px; }
     .hero-heading em { font-style: normal; color: var(--csp-gold); }
     .hero-sub { font-size: 1rem; color: rgba(255,255,255,.65); margin: 0 0 32px; line-height: 1.6; max-width: 48ch; font-family: var(--font-body); }
+    /* Tutoring-only tweaks (scoped so other accent-gold heroes, e.g.
+       Writing Center, aren't affected): a trailing line after the
+       eyebrow text to match the leading one, and solid white, larger
+       sub text instead of the translucent default. */
+    .hero.subsite-tutoring .hero-eyebrow::after { content: ''; display: block; width: 28px; height: 2px; background: var(--accent-color, var(--csp-gold)); }
+    .hero.subsite-tutoring .hero-sub { color: #fff; font-size: 1.125rem; }
     .hero-search-form { display: flex; max-width: 540px; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,.35); margin-bottom: 16px; }
     .hero-search-form input { flex: 1; border: none; outline: none; padding: 13px 18px; font-size: .9375rem; font-family: var(--font-body); background: transparent; color: #111; }
     .hero-search-form input::placeholder { color: #aaa; }
     .hero-search-form button { background: var(--csp-gold); color: var(--csp-navy); border: none; padding: 0 24px; font-family: var(--font-display); font-size: .9rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background .15s; }
     .hero-search-form button:hover { background: var(--csp-gold-hover); }
     .hero-search-alts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    .hero-alt-link { font-size: .8rem; color: rgba(255,255,255,.5); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: color .15s; }
-    .hero-alt-link:visited { color: rgba(255,255,255,.5) !important; }
+    /* QA link audit: .5 alpha measured ~4.47:1 against the hero's own
+       navy overlay (worst case, the gradient's darkest stop) -- under
+       the 4.5:1 AA floor for normal text, and the thinnest margin of
+       any hero text token (siblings use .6-.85). Bumped to .6 to match
+       --csp-on-navy-muted, the same ratio already verified for footer/
+       breadcrumb text on navy. */
+    .hero-alt-link { font-size: .8rem; color: rgba(255,255,255,.6); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: color .15s; }
+    .hero-alt-link:visited { color: rgba(255,255,255,.6) !important; }
     .hero-alt-link:hover { color: var(--csp-gold-mid); }
     .hero-stats { display: flex; flex-direction: column; gap: 2px; }
     .hero-stat { padding: 18px 20px; background: rgba(255,255,255,.07); border-left: 3px solid rgba(255,255,255,.1); text-decoration: none; display: block; transition: background .15s, border-color .15s; }
@@ -144,6 +179,23 @@
     .hero-stat-label { font-family: var(--font-display); font-size: .63rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--csp-gold-mid); margin: 0 0 4px; }
     .hero-stat-value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: #fff; margin: 0; line-height: 1; display: flex; align-items: center; gap: 8px; }
     .hero-stat-sub { font-size: .75rem; color: rgba(255,255,255,.42); margin: 4px 0 0; }
+    /* ── Hero quick-link grid — responsive icon-tile row for a subsite's
+       hero (built for Tutoring's "quick access" tiles, moved from the
+       legacy page into the hero). CSS grid with auto-fit reflows
+       columns at any width without extra breakpoints; reusable by any
+       subsite hero, not Tutoring-specific. */
+    .hero-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; max-width: 620px; }
+    /* No wrapping <span>s around the icon/label — LibGuides' Rich Text
+       WYSIWYG editor mangles that nesting if a box is ever re-saved
+       through the visual editor instead of "Edit HTML Source" (confirmed
+       live, 2026-11: it split each tile's <a> into 3 separate elements,
+       one per inline child, silently breaking the whole grid). This
+       flatter <a><i></i>Label text</a> shape matches .csp-sub-dropdown-item,
+       already proven to survive that editor. */
+    .hero-quick-tile { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 10px; background: rgba(255,255,255,.82); border: 1px solid rgba(0,48,85,.12); border-radius: 10px; text-decoration: none; text-align: center; font-size: .8125rem; font-weight: 600; color: var(--csp-navy); line-height: 1.3; transition: background .15s, border-color .15s, transform .15s; }
+    .hero-quick-tile:visited { color: var(--csp-navy) !important; }
+    .hero-quick-tile:hover { background: #fff; border-color: var(--accent-color, var(--csp-gold)); transform: translateY(-2px); }
+    .hero-quick-tile i.bi { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--accent-color, var(--csp-gold)); color: var(--csp-navy); font-size: 1.15rem; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; animation: blink 2.4s infinite; }
     .live-dot-amber { background: var(--csp-gold); animation: none; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
@@ -167,6 +219,23 @@
     .hero.accent-navy .hero-eyebrow         { color: var(--csp-navy-20); }
     .hero.accent-navy .hero-eyebrow::before { background: var(--csp-navy-20); }
     .hero.accent-navy .hero-heading em      { color: var(--csp-navy-20); }
+
+    /* A subsite using the two-band nav layout (.csp-sub-nav-band) already
+       has its own accent-colored border-bottom right above the hero, so
+       the hero's own ::before accent bar is a redundant second line with
+       a stray 1px white sliver between the two (from the outer
+       .csp-subsite-nav wrapper's border/shadow). Single-band subsites
+       (no .csp-sub-nav-band yet) have no border of their own there, so
+       they keep the hero's ::before bar as their only accent line. */
+    body:has(.csp-sub-nav-band) .hero.accent-teal::before,
+    body:has(.csp-sub-nav-band) .hero.accent-gold::before,
+    body:has(.csp-sub-nav-band) .hero.accent-navy::before {
+      display: none;
+    }
+    body:has(.csp-sub-nav-band) .csp-subsite-nav {
+      border-bottom: none;
+      box-shadow: none;
+    }
 
     /* ── Subsite hero — CTA buttons (replace the search form) ────── */
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
@@ -342,11 +411,14 @@
     .ne-card-link { font-family: var(--font-display); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--csp-navy-60); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color .15s; }
     .ne-card-link:hover { color: var(--csp-navy); }
     .ne-card-body { padding: 20px 0 0; min-height: 160px; }
-    .ne-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; text-align: center; color: var(--csp-navy-40); }
+    .ne-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; text-align: center; color: var(--csp-navy-60); } /* WCAG 1.4.3 (T-02): was --csp-navy-40 (#7a8faa, 3.01:1 on --csp-page-bg) -- navy-60 is 5.26:1, already an approved token used elsewhere on this page (.ne-card-link) */
     .ne-placeholder i { font-size: 2rem; margin-bottom: 8px; opacity: .35; }
     .ne-placeholder p { font-size: .8rem; margin: 0; line-height: 1.5; }
     .ne-placeholder code { font-size: .72rem; background: var(--csp-navy-10); color: var(--csp-navy-60); padding: 2px 6px; border-radius: 3px; }
-    @media (max-width: 767px) { .news-events-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) {
+      .news-events-grid { grid-template-columns: 1fr; }
+      .ne-card:not(:first-child) { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,48,85,.12); padding-top: 24px; margin-top: 24px; }
+    }
 
     /* ── Footer ────────────────────────────────────────────────── */
     .site-footer { background: var(--csp-navy); color: rgba(255,255,255,.7); padding: 64px 0 0; font-family: var(--font-body); }
@@ -379,15 +451,216 @@
     @media (max-width: 991px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
     @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } }
 
-/* ── Hide LibGuides guide title bar, breadcrumbs, and guide search ──────────
-   If CSS alone doesn't hide them, change the guide template to
-   a "No Header" layout under Guide Settings → Template.             */
-#s-lg-guide-header-info,
-#s-lg-guide-info,
-#s-lg-bc,
-.s-lg-guide-info-title,
-.s-lg-tabs-title-bar,
-#s-lg-guide-header { display: none !important; }
+/* ═══════════════════════════════════════════════════════════════════
+   LINK & BUTTON FOCUS STATES — sitewide
+   QA link audit: every link/CTA below previously relied solely on the
+   browser's unmodified default focus ring. The one existing exception,
+   body.s-lg-guide-body .accordion-button:focus-visible (a 2px teal
+   outline), is the precedent this extends. A generic default ring is
+   unverified for 1.4.11 contrast against this site's navy/teal/gold
+   surfaces, so each group below gets an outline color proven (by the
+   brand tokens already defined above) to read against its own
+   background. outline-offset is -2px (inset) throughout, same choice
+   already made for the accordion button, so a ring on a tightly
+   packed list item (dropdown/mobile-nav rows) can't bleed into its
+   neighbor.
+   ═══════════════════════════════════════════════════════════════════ */
+/* Light/white surfaces → teal-action outline */
+.csp-nav-link:focus-visible,
+.csp-btn-ghost:focus-visible,
+.csp-btn-primary:focus-visible,
+.csp-dropdown-item:focus-visible,
+.csp-mega-link:focus-visible,
+.csp-sub-link:focus-visible,
+.csp-sub-dropdown-item:focus-visible,
+.csp-sub-mobile-link:focus-visible,
+.csp-sub-mobile-dropdown-item:focus-visible,
+.service-links a:focus-visible,
+.popular-item:focus-visible,
+.ne-card-link:focus-visible,
+.csp-navbar-embed-link:focus-visible,
+.hero-quick-tile:focus-visible,
+#s-lg-guide-tabs .nav-link:focus-visible,
+#s-lg-guide-tabs .list-group-item a:focus-visible,
+#s-lg-guide-tabs .dropdown-item a:focus-visible,
+body.s-lg-guide-body .btn-outline-secondary:focus-visible {
+  outline: 2px solid var(--csp-teal-action);
+  outline-offset: -2px;
+}
+
+/* Navy/dark surfaces → gold outline (already the brand's "active/
+   accent" signal in nav underlines and active states) */
+.footer-links a:focus-visible,
+.footer-contact-item a:focus-visible,
+.footer-social a:focus-visible,
+.footer-bottom a:focus-visible,
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item a:focus-visible,
+.feature-bar-learn:focus-visible,
+.audience-item:focus-visible,
+.hero-cta-ghost:focus-visible,
+.hero-stat:focus-visible,
+.hero-alt-link:focus-visible,
+.more-card-link:focus-visible,
+.csp-sub-nav-band .csp-sub-link:focus-visible,
+.csp-sub-footer-links a:focus-visible,
+.csp-sub-footer-bottom a:focus-visible,
+.cta-navy:focus-visible,
+.accent-navy .csp-sub-cta:focus-visible,
+.accent-navy .csp-sub-mobile-cta:focus-visible,
+.accent-navy .hero-cta-primary:focus-visible,
+body.s-lg-guide-body .btn-primary:focus-visible {
+  outline: 2px solid var(--csp-gold);
+  outline-offset: -2px;
+}
+
+/* Gold-background CTAs → navy outline (gold-on-gold would be invisible) */
+.cta-gold:focus-visible,
+.feature-bar-cta:focus-visible,
+.accent-gold .hero-cta-primary:focus-visible,
+.accent-gold .csp-sub-cta:focus-visible,
+.accent-gold .csp-sub-mobile-cta:focus-visible,
+body.s-lg-guide-body .btn-accent:focus-visible {
+  outline: 2px solid var(--csp-navy);
+  outline-offset: -2px;
+}
+
+/* Teal-action-background CTAs → white outline (same pairing already
+   proven for text: 4.86:1, see the brand tokens' text-safe note above) */
+.cta-teal:focus-visible,
+.accent-teal .hero-cta-primary:focus-visible,
+.accent-teal .csp-sub-cta:focus-visible,
+.accent-teal .csp-sub-mobile-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+/* ── LibGuides native guide title bar / breadcrumb ───────────────────
+   Previously hidden sitewide, unconditionally (QA-009 flagged this as
+   broad-regression-prone: fine on a page with its own custom hero to
+   replace it, but on an ordinary guide with no hero -- most guides --
+   it just left nothing where the title/breadcrumb/context used to be,
+   confirmed live on the MBA guide, 2026-11).
+
+   Now only hidden on pages that actually have a custom hero
+   (.s-lg-box-wrapper-hero -- the homepage, CIC, Tutoring) to replace
+   it. Everywhere else, it's restyled below instead of left at
+   LibGuides' own unstyled default (confirmed live: in bs5 mode this
+   renders as plain black-on-white text, not the navy band the old
+   BS3 theme gave it -- so simply un-hiding it would NOT reproduce
+   that look; it needs real styling, same as every other native
+   LibGuides element in this redesign). */
+body:has(.s-lg-box-wrapper-hero) #s-lg-guide-header-info,
+body:has(.s-lg-box-wrapper-hero) #s-lg-guide-info,
+body:has(.s-lg-box-wrapper-hero) #s-lg-bc,
+body:has(.s-lg-box-wrapper-hero) .s-lg-guide-info-title,
+body:has(.s-lg-box-wrapper-hero) .s-lg-tabs-title-bar,
+body:has(.s-lg-box-wrapper-hero) #s-lg-guide-header { display: none !important; }
+
+/* Real markup, confirmed live (2026-11):
+     #s-lg-guide-header.container.s-lib-header.s-lib-side-borders
+       nav#s-lib-bc > ol#s-lib-bc-list.breadcrumb > li.breadcrumb-item...
+       div.float-end > #s-lg-guide-header-search > #s-lg-guide-search-box (search this guide)
+       #s-lg-guide-header-info > h1#s-lg-guide-name, #s-lg-guide-desc-container > #s-lg-guide-description
+   Kept at its own existing container width (not full-bleed like the
+   hero sections) -- matches every box/card below it on the page,
+   which are also container-width, not edge-to-edge. */
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lg-guide-header {
+  background: var(--csp-navy) !important;
+  padding: 20px 24px 24px !important;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list.breadcrumb {
+  margin: 0 0 12px !important;
+  padding: 0;
+  font-size: .8125rem;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item,
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item a {
+  color: var(--csp-on-navy-muted) !important;
+  text-decoration: none;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item a:hover {
+  color: #fff !important;
+  text-decoration: underline;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item.active {
+  color: rgba(255,255,255,.85) !important;
+  font-weight: 600;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lib-bc-list .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--csp-on-navy-muted);
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lg-guide-name {
+  font-family: var(--font-display) !important;
+  color: #fff !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  margin: 0 0 6px !important;
+}
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lg-guide-description,
+body:not(:has(.s-lg-box-wrapper-hero)) #s-lg-guide-desc-container {
+  color: var(--csp-on-navy-muted) !important;
+  font-family: var(--font-body);
+  font-size: .9375rem;
+}
+/* "Search this guide" box -- hidden site-wide per request. Was
+   initially kept and restyled (distinct from sitewide OneSearch: this
+   searches the guide's own content, not the library catalog), but
+   hiding it was the actual call. Unscoped (not just the no-hero
+   case above) since it's a no-op on hero pages anyway -- #s-lg-guide-header
+   is already hidden there, this just covers it directly too. */
+#s-lg-guide-header-search { display: none !important; }
+
+/* ── Brightspace/D2L iframe embedding ────────────────────────────────
+   libguides-2-custom-js.js adds .csp-embedded to <html> when it
+   detects real iframe embedding (window.self !== window.top) -- the
+   Brightspace case, not just a narrow browser window.
+
+   Bootstrap's .container snaps to quantized breakpoint max-widths
+   (540/720/960/1140/1320px per the default grid), centering whatever
+   is left over as auto side-margins. Confirmed live (2026-11): at a
+   sub-768px iframe width that lands in the 576-767.98px bracket,
+   .container caps at 540px, wasting over 100px of margin on each
+   side -- fine on an ordinary desktop window, wasteful when every
+   pixel of a cramped LMS iframe counts. Scoped to .csp-embedded only,
+   so the normal (unembedded) site keeps Bootstrap's default
+   breakpoint-centered look. */
+html.csp-embedded .container { max-width: 100% !important; }
+
+/* Site-wide footer -- hidden entirely when embedded. It's a full
+   brand/sitemap footer (logo, address, four link columns, social
+   icons) meant for someone landing on a standalone page; redundant
+   and space-wasting inside a cramped LMS iframe where the student is
+   there for the guide content, not the rest of the site. */
+html.csp-embedded footer.site-footer { display: none !important; }
+
+/* Site-wide nav: replace the hamburger toggle (and the collapsible
+   nav it opens -- Find Resources/Services/About/Hours/Get Help) with
+   a single "visit the full site" link. Full site navigation isn't
+   worth replicating at iframe width; sending the student to the real
+   site covers it. Element itself lives in libguides-3-header-html.html,
+   already hidden by default -- this is what shows it and hides the
+   toggle/collapse it replaces. */
+html.csp-embedded .navbar-toggler,
+html.csp-embedded #cspNavCollapse { display: none !important; }
+.csp-navbar-embed-link { display: none; }
+html.csp-embedded .csp-navbar-embed-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--csp-navy) !important;
+  background: var(--csp-gray);
+  border-radius: 6px;
+  text-decoration: none;
+}
+html.csp-embedded .csp-navbar-embed-link:hover { text-decoration: underline; }
+html.csp-embedded .csp-navbar-embed-link .bi { font-size: .75rem; }
 
 /* ── Suppress default LibGuides navigation and footer ───────────── */
 #s-lib-public-nav    { display: none !important; }
@@ -446,6 +719,19 @@ body,
   transform: translateX(-50%);
   max-width: 100vw;
 }
+/* LibGuides' own .s-lib-floating-box-content (added automatically when
+   "Floating Box" is checked) carries a 20px padding on all sides. That's
+   fine for an ordinary floating box, but it leaves an unwanted 20px gap
+   above and below our full-bleed hero, which already handles its own
+   spacing — zero it out specifically where it's wrapping a hero. The
+   #s-lg-guide-main prefix isn't just scoping: LibGuides' own platform
+   CSS sets this padding via an ID-qualified selector, which beats a
+   plain two-class selector even with !important — confirmed live that
+   dropping the ID prefix here silently loses the specificity fight. */
+#s-lg-guide-main .s-lib-floating-box-content:has(.s-lg-box-wrapper-hero) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    SUBSITE NAV — shared styles for CIC, Writing Center, Archives, etc.
@@ -453,18 +739,59 @@ body,
    appropriate accent class (accent-teal / accent-gold / accent-navy).
    ═══════════════════════════════════════════════════════════════════ */
 
-/* ── Subsite header CTA visibility ───────────────────────────────────
-   The system-wide navbar's Hours/Get Help buttons (.csp-nav-cta-hours /
-   .csp-nav-cta-help in libguides-3-header-html.html) can be hidden on a
-   subsite-by-subsite basis when that subsite's own nav already has an
-   equivalent CTA — e.g. CIC's "Get Support" duplicates Get Help.
+/* ── Accent tokens ─────────────────────────────────────────────────
+   Wires up --accent-color, which rules below used to read with a
+   fallback that was always silently used, since nothing ever set it.
+   --accent-color/-light are for light backgrounds (dropdown, mobile
+   menu, single-band links). --accent-on-dark is for the navy nav-band:
+   navy's own accent color would be invisible on its own background —
+   navy-20 matches what .hero.accent-navy already uses on dark. */
+.accent-teal { --accent-color: var(--csp-teal); --accent-light: var(--csp-teal-light); --accent-on-dark: var(--csp-teal); }
+.accent-gold { --accent-color: var(--csp-gold); --accent-light: var(--csp-gold-light); --accent-on-dark: var(--csp-gold); }
+.accent-navy { --accent-color: var(--csp-navy); --accent-light: var(--csp-navy-10); --accent-on-dark: var(--csp-navy-20); }
+
+/* ── Subsite header element visibility ───────────────────────────────
+   The system-wide navbar's CTA buttons (.csp-nav-cta-hours /
+   .csp-nav-cta-help) and its main nav trio — Find Resources, Services,
+   About, grouped under one .csp-nav-main-item hook class since they're
+   toggled together — can each be hidden on a subsite-by-subsite basis
+   (see libguides-3-header-html.html for the hook classes). CIC hides
+   both: its CTAs because "Get Support" already duplicates Get Help, and
+   the main nav trio because CIC's own nav (Policies, Teaching Resources,
+   Course Design) already covers in-subsite navigation.
    Each subsite's outer nav div (.csp-subsite-nav) carries its own
    subsite-[name] class (in addition to its accent-* color class) for
-   this to key off of. To opt a subsite in, add a block like CIC's
-   below; to opt back out, delete or comment out its block. */
+   these rules to key off of. CTAs and main nav are independent — enable
+   either, both, or neither per subsite. */
 body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-hours,
 body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   display: none !important;
+}
+body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-main-item {
+  display: none !important;
+}
+/* Hiding the main nav trio removes the tallest item from the row —
+   .csp-nav-link sets its own height to --csp-nav-height (68px), so with
+   those gone the row collapses to the next-tallest item (the 34px brand
+   logo) and the whole navbar visibly shrinks. Restore --csp-nav-height
+   as a min-height on the row so the navbar stays the same size as the
+   main site even with the trio hidden. Pair this with the display:none
+   rule above for any future subsite that hides the main nav trio. */
+body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .navbar-nav {
+  min-height: var(--csp-nav-height);
+}
+/* Tutoring: same rationale as CIC — "Get Tutoring Help" already
+   duplicates Get Help, and Tutoring's own nav (Meet with a Tutor /
+   Students / Faculty) already covers in-subsite navigation. */
+body:has(.csp-subsite-nav.subsite-tutoring) .csp-navbar .csp-nav-cta-hours,
+body:has(.csp-subsite-nav.subsite-tutoring) .csp-navbar .csp-nav-cta-help {
+  display: none !important;
+}
+body:has(.csp-subsite-nav.subsite-tutoring) .csp-navbar .csp-nav-main-item {
+  display: none !important;
+}
+body:has(.csp-subsite-nav.subsite-tutoring) .csp-navbar .navbar-nav {
+  min-height: var(--csp-nav-height);
 }
 
 /* ── Nav shell ────────────────────────────────────────────────────── */
@@ -477,7 +804,7 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 /* ── Navy identity/nav band ───────────────────────────────────────── */
 .csp-sub-nav-band {
   background: var(--csp-navy);
-  border-bottom: 3px solid var(--accent-color, var(--csp-teal));
+  border-bottom: 3px solid var(--accent-on-dark);
 }
 .csp-sub-nav-band .container {
   display: flex;
@@ -485,7 +812,7 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 }
 /* Identity block: left border accent in two-band layout */
 .csp-sub-nav-band .csp-sub-identity {
-  border-left: 3px solid var(--accent-color, var(--csp-teal));
+  border-left: 3px solid var(--accent-on-dark);
   padding-left: 12px;
   gap: 10px;
 }
@@ -508,12 +835,12 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 }
 .csp-sub-nav-band .csp-sub-link:hover {
   color: #fff;
-  border-bottom-color: var(--accent-color, var(--csp-teal));
+  border-bottom-color: var(--accent-on-dark);
 }
 .csp-sub-nav-band .csp-sub-link.is-active {
   color: #fff;
   font-weight: 600;
-  border-bottom-color: var(--accent-color, var(--csp-teal));
+  border-bottom-color: var(--accent-on-dark);
 }
 .csp-sub-nav-band .csp-sub-cta-wrap {
   border-left-color: rgba(255,255,255,.15);
@@ -534,7 +861,7 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 }
 
 /* ── Subsite identity ─────────────────────────────────────────────── */
-.csp-sub-identity { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+.csp-sub-identity { display: flex; align-items: center; gap: 9px; flex-shrink: 0; text-decoration: none; }
 .csp-sub-icon {
   width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; font-size: .95rem;
@@ -548,7 +875,9 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 .csp-sub-toggle {
   display: none;
   margin-left: auto;
-  background: none; border: 1px solid var(--csp-navy-20);
+  /* T-07 (WCAG 1.4.11): see .csp-btn-ghost above — same under-contrast
+     border-only boundary, same fix (--csp-navy-20 -> --csp-navy-40). */
+  background: none; border: 1px solid var(--csp-navy-40);
   border-radius: 6px; padding: 5px 9px; cursor: pointer;
   color: var(--csp-navy); font-size: 1.1rem; line-height: 1;
   transition: background .15s;
@@ -566,8 +895,8 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   border-bottom: 2px solid transparent;
   transition: color .15s, border-color .15s;
 }
-.csp-sub-link:hover     { color: var(--csp-navy); border-bottom-color: var(--csp-gold); }
-.csp-sub-link.is-active { color: var(--csp-navy); font-weight: 600; border-bottom-color: var(--csp-gold); }
+.csp-sub-link:hover     { color: var(--csp-navy); border-bottom-color: var(--accent-color); }
+.csp-sub-link.is-active { color: var(--csp-navy); font-weight: 600; border-bottom-color: var(--accent-color); }
 
 /* ── Dropdown-capable nav items (desktop) ─────────────────────────────
    .csp-sub-item wraps a .csp-sub-trigger button and its .csp-sub-dropdown
@@ -584,7 +913,7 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
 .csp-sub-item.is-open .csp-sub-caret { transform: rotate(180deg); }
 .csp-sub-dropdown {
   position: absolute; top: 100%; left: 0; min-width: 240px; margin-top: 1px;
-  background: #fff; border-top: 3px solid var(--csp-gold);
+  background: #fff; border-top: 3px solid var(--accent-color);
   border-radius: 0 0 var(--csp-drop-radius) var(--csp-drop-radius);
   box-shadow: var(--csp-drop-shadow); padding: 8px 4px; z-index: 1020;
   opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
@@ -598,11 +927,11 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   text-decoration: none; border-radius: 6px; font-family: var(--font-body);
   transition: background .1s, color .1s, padding-left .15s;
 }
-.csp-sub-dropdown-item:hover { background: var(--csp-gold-light); color: var(--csp-navy); padding-left: 20px; }
+.csp-sub-dropdown-item:hover { background: var(--accent-light); color: var(--csp-navy); padding-left: 20px; }
 /* Navy band: open state matches the existing hover/active treatment */
 .csp-sub-nav-band .csp-sub-item.is-open > .csp-sub-link {
   color: #fff;
-  border-bottom-color: var(--accent-color, var(--csp-teal));
+  border-bottom-color: var(--accent-on-dark);
 }
 
 /* ── CTA button ───────────────────────────────────────────────────── */
@@ -640,11 +969,11 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   transition: background .12s, color .12s, border-color .12s;
 }
 .csp-sub-mobile-link:hover {
-  background: var(--csp-gold-light); color: var(--csp-navy); border-left-color: var(--csp-gold);
+  background: var(--accent-light); color: var(--csp-navy); border-left-color: var(--accent-color);
 }
 .csp-sub-mobile-link.is-active {
-  background: var(--csp-gold-light); color: var(--csp-navy);
-  font-weight: 600; border-left-color: var(--csp-gold);
+  background: var(--accent-light); color: var(--csp-navy);
+  font-weight: 600; border-left-color: var(--accent-color);
 }
 .csp-sub-mobile-cta {
   display: flex; align-items: center; gap: 8px;
@@ -679,7 +1008,7 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   transition: background .12s, color .12s, border-color .12s;
 }
 .csp-sub-mobile-dropdown-item:hover {
-  background: var(--csp-gold-light); color: var(--csp-navy); border-left-color: var(--csp-gold);
+  background: var(--accent-light); color: var(--csp-navy); border-left-color: var(--accent-color);
 }
 
 /* ── Accent variants ──────────────────────────────────────────────── */
@@ -797,4 +1126,553 @@ body:has(.csp-subsite-nav.subsite-cic) .csp-navbar .csp-nav-cta-help {
   .csp-sub-footer-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
-</style>
+/* ═══════════════════════════════════════════════════════════════════
+   GUIDE CONTENT BOXES — site-wide default, matching the homepage
+   "Core Services" card look (white bg, no border, rounded corners,
+   slight shadow) for native LibGuides boxes (.s-lib-box/.s-lib-box-std
+   — LibGuides' own box markup, not custom HTML in this repo). Unlike
+   .service-card, there's no hover background shift here.
+   Excludes any box wrapping a full-bleed hero (.s-lg-box-wrapper-hero)
+   — card chrome behind/around a full-bleed image breaks it; confirmed
+   live on the homepage hero box (id s-lg-box-36059895).
+   Scoped to body.s-lg-guide-body, not #s-lg-guide-main — confirmed
+   live (2026-11) that #s-lg-guide-main only wraps the main tab-content
+   column; a guide's sidebar boxes (e.g. MBA's "Help with Citations")
+   sit in a sibling container (#s-lg-guide-tabs) entirely outside it,
+   so the original #s-lg-guide-main scoping silently never reached
+   sidebar boxes on any guide, all session. body.s-lg-guide-body wraps
+   both and is specific to the guide template (confirmed absent on the
+   A-Z Databases template, which uses body.s-lib-public-body instead),
+   so this still can't leak into other page types.
+   This was CIC-only at first; QA-009 flags that broad guide-box rules
+   have regression potential across guide layouts (sidebar guides,
+   database lists, multi-page guides), so treat this as the new
+   default and add a scoped exception (same pattern as the hero
+   exclusion below) if a specific layout needs to opt out — verified
+   so far on the CIC guide, the MBA guide (incl. its sidebar), and the
+   main homepage.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body .s-lib-box:not(:has(.s-lg-box-wrapper-hero)) {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 14px rgba(0,0,0,.07) !important;
+}
+body.s-lg-guide-body .s-lib-box:not(:has(.s-lg-box-wrapper-hero)):hover {
+  background: #fff !important;
+}
+body.s-lg-guide-body .s-lib-box:not(:has(.s-lg-box-wrapper-hero)) .s-lib-box-title {
+  border-radius: 8px 8px 0 0 !important;
+  /* Color/size/weight for .s-lib-box-title live in the "GUIDE HEADING
+     BASELINE" section below, alongside every other content heading
+     level — not here, to avoid two rules doing the same job. */
+}
+body.s-lg-guide-body .s-lib-box:not(:has(.s-lg-box-wrapper-hero)) .s-lib-box-content {
+  padding: 20px 22px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GUIDE HEADING BASELINE — resets every *generic* content heading
+   (the native guide-title H1, .s-lib-box-title, and any unclassed
+   H1-H6 inside a box's rich-text content) to Bootstrap 5's own
+   heading scale, confirmed from the loaded bootstrap.min.css rather
+   than assumed: h1 2.5rem, h2 2rem, h3 1.75rem, h4 1.5rem, h5 1.25rem,
+   h6 1rem, weight 500, line-height 1.2, margin-top 0 / margin-bottom
+   .5rem. Color is #1a1a1a (this file's own body text color, not navy
+   — content headings shouldn't compete with the brand chrome's navy
+   for attention). H1 is kept at weight 700 rather than Bootstrap's
+   500: the native guide-title H1 already was 700, and a page title
+   the same weight as its own subheadings reads flat.
+
+   "Generic" is deliberately narrow: any heading we've actually
+   designed (.hero-heading, .section-title, .service-title,
+   .ne-card-title, Bootstrap's own .modal-title, .s-lg-db-panel-title
+   on the A-Z Databases template, etc.) already carries a class, so
+   :not([class]) exempts all of them automatically — nothing to
+   maintain an exclusion list for. .s-lib-box-title is the one
+   exception: it's a class, but it's LibGuides' own generic one, not
+   a component we designed, so it's included by name instead.
+
+   Font-family is deliberately NOT touched here — still Poppins,
+   same as before. Extending the site's Barlow Condensed/Barlow
+   typography into guide content is a separate decision for later,
+   not bundled into this pass.
+
+   Scoped to body.s-lg-guide-body (not #s-lg-guide-main — see the
+   note on the box rules above) so this can't reach the A-Z Databases
+   template or anything else outside the guide template.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body :where(h1, h2, h3, h4, h5, h6):not([class]),
+body.s-lg-guide-body .s-lib-box-title {
+  color: #1a1a1a !important;
+  line-height: 1.2 !important;
+  margin-top: 0 !important;
+  margin-bottom: .5rem !important;
+}
+body.s-lg-guide-body h1:not([class]) {
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+}
+body.s-lg-guide-body h2:not([class]),
+body.s-lg-guide-body .s-lib-box-title {
+  font-size: 2rem !important;
+  font-weight: 500 !important;
+}
+body.s-lg-guide-body h3:not([class]) {
+  font-size: 1.75rem !important;
+  font-weight: 500 !important;
+}
+body.s-lg-guide-body h4:not([class]) {
+  font-size: 1.5rem !important;
+  font-weight: 500 !important;
+}
+body.s-lg-guide-body h5:not([class]) {
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+}
+body.s-lg-guide-body h6:not([class]) {
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   IN-CONTENT LINKS — generic baseline for a plain <a> typed into guide
+   body text with no class of its own (any link already using one of
+   the site's own component classes, e.g. .cta-teal, is already styled
+   and exempt here -- same :not([class]) logic as the heading reset
+   above). Without this, a plain link fell through to Bootstrap's
+   un-overridden default (#0d6efd) -- not a brand color, and right at
+   the AA contrast floor with no margin. Uses the teal-action text-safe
+   token (already proven elsewhere at >=4.86:1) and keeps the
+   underline Bootstrap already applies, satisfying 1.4.1 without
+   relying on color alone. QA link audit, 2026-12 -- see tools/
+   style-guide.html's Links section for the copy-paste reference.
+
+   WCAG 2.1 AA fix, 2026-12: excludes `footer a` as well as `[class]`.
+   A footer's own <a> tags are written unclassed too (they're styled
+   via their .footer-links/.csp-sub-footer-links ANCESTOR, not a class
+   on the <a> itself -- same pattern on the system footer and every
+   subsite footer), so this rule's (0,2,2) specificity was beating
+   .footer-links a's (0,1,1) regardless of source order, turning every
+   footer link teal-on-navy (2.78:1) instead of white (~5.1:1).
+   Confirmed live on the mba/contact guides (axe-core, this pass) --
+   see audits/triage.md T-01 and audits/baseline/mba.json for the
+   root-cause trace. `:not(footer a)` rather than scoping to
+   #s-lg-guide-main: the GUIDE CONTENT BOXES note above already found
+   that id doesn't reach a guide's sidebar content, so scoping to it
+   here would under-cover guide pages with a sidebar the same way.
+   Checked every subsite footer (cic, tutoring; writing's isn't built
+   yet) -- all use a real <footer> element, so this covers them too
+   even though none has a confirmed live URL to verify against yet.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body a:not([class]):not(footer a) {
+  color: var(--csp-teal-action);
+  text-decoration: underline;
+  text-decoration-color: rgba(0,127,123,.4);
+  text-underline-offset: 2px;
+  transition: color .12s, text-decoration-color .12s;
+}
+body.s-lg-guide-body a:not([class]):not(footer a):visited {
+  color: var(--csp-teal-action) !important;
+}
+body.s-lg-guide-body a:not([class]):not(footer a):hover {
+  color: var(--csp-teal-action-hover);
+  text-decoration-color: currentColor;
+}
+body.s-lg-guide-body a:not([class]):not(footer a):focus-visible {
+  outline: 2px solid var(--csp-teal-action);
+  outline-offset: 2px;
+  text-decoration-color: currentColor;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   IN-CONTENT TABS & ACCORDION — brand styling for Bootstrap's stock
+   .nav-tabs/.tab-content and .accordion components, offered as
+   copy-paste snippets from tools/style-guide.html for guide owners to
+   paste into a Rich Text/HTML box. No --bs-primary override exists
+   anywhere in this file, so unstyled these would render stock
+   Bootstrap blue -- jarring next to the rest of the brand-styled
+   site. Scoped to body.s-lg-guide-body like the rest of guide-content
+   styling, so these stay untouched anywhere else (.nav-tabs/.accordion
+   used by some other, unrelated Bootstrap-powered widget).
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body .nav-tabs {
+  border-bottom: 2px solid var(--csp-gray);
+  gap: 4px;
+}
+body.s-lg-guide-body .nav-tabs .nav-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .9375rem;
+  color: var(--csp-navy);
+  opacity: .6;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 10px 16px;
+  margin-bottom: -2px;
+}
+body.s-lg-guide-body .nav-tabs .nav-link:hover {
+  opacity: 1;
+  border-bottom-color: var(--csp-gray);
+}
+body.s-lg-guide-body .nav-tabs .nav-link.active {
+  opacity: 1;
+  color: var(--csp-navy);
+  background: transparent;
+  border-bottom-color: var(--csp-gold);
+}
+body.s-lg-guide-body .tab-content {
+  padding: 20px 2px;
+}
+
+body.s-lg-guide-body .accordion-item {
+  border: 1px solid var(--csp-gray);
+  border-radius: 8px !important;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+body.s-lg-guide-body .accordion-item:last-child {
+  margin-bottom: 0;
+}
+body.s-lg-guide-body .accordion-button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--csp-navy);
+  background: #fff;
+  box-shadow: none !important;
+}
+body.s-lg-guide-body .accordion-button:not(.collapsed) {
+  color: var(--csp-navy);
+  background: var(--csp-gold-light);
+}
+body.s-lg-guide-body .accordion-button:focus-visible {
+  outline: 2px solid var(--csp-teal-action);
+  outline-offset: -2px;
+  box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   IN-CONTENT ALERTS — Bootstrap's stock .alert/.alert-* (standard
+   classes, so any Bootstrap reference/docs still apply) with small
+   brand-consistent refinements: a left accent border instead of a
+   flat pastel block, matching the subtle-accent language used
+   elsewhere on the site (sidebar nav active state, hero underline),
+   plus a leading icon and a bold .alert-heading lead-in. Offered as a
+   copy-paste snippet from tools/style-guide.html. Scoped to
+   body.s-lg-guide-body like the rest of guide-content styling.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body .alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: none;
+  border-left: 4px solid;
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+body.s-lg-guide-body .alert > .bi {
+  font-size: 1.125rem;
+  line-height: 1;
+  margin-top: .15em;
+  flex-shrink: 0;
+}
+body.s-lg-guide-body .alert-heading {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+body.s-lg-guide-body .alert-info {
+  background: #eaf6f6;
+  border-left-color: var(--csp-teal);
+  color: #0d4a47;
+}
+body.s-lg-guide-body .alert-info > .bi { color: var(--csp-teal); }
+body.s-lg-guide-body .alert-warning {
+  background: #fdf6e3;
+  border-left-color: var(--csp-gold);
+  color: #6b4e00;
+}
+body.s-lg-guide-body .alert-warning > .bi { color: #9a7300; }
+body.s-lg-guide-body .alert-danger {
+  background: #fdecea;
+  border-left-color: #c0392b;
+  color: #7a241c;
+}
+body.s-lg-guide-body .alert-danger > .bi { color: #c0392b; }
+body.s-lg-guide-body .alert-success {
+  background: #eaf7ee;
+  border-left-color: #1e8449;
+  color: #0e4f27;
+}
+body.s-lg-guide-body .alert-success > .bi { color: #1e8449; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   IN-CONTENT BUTTONS — Bootstrap's stock .btn/.btn-* (standard base
+   class, so sizing/spacing/disabled-state utilities all still apply),
+   lightly recolored for brand consistency, same approach as Alerts
+   above. .btn-accent is the one non-stock variant name (gold, no
+   Bootstrap default to override) -- everything else keeps Bootstrap's
+   own naming. Offered as a copy-paste snippet from
+   tools/style-guide.html for a single link styled as a button.
+   Scoped to body.s-lg-guide-body like the rest of guide-content
+   styling.
+   ═══════════════════════════════════════════════════════════════════ */
+body.s-lg-guide-body .btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .875rem;
+  letter-spacing: .02em;
+  padding: 10px 22px;
+  border-radius: 6px;
+}
+body.s-lg-guide-body .btn-primary {
+  background: var(--csp-navy);
+  border-color: var(--csp-navy);
+  color: #fff;
+}
+body.s-lg-guide-body .btn-primary:hover {
+  background: var(--csp-navy-80);
+  border-color: var(--csp-navy-80);
+  color: #fff;
+}
+body.s-lg-guide-body .btn-accent {
+  background: var(--csp-gold);
+  border-color: var(--csp-gold);
+  color: var(--csp-navy);
+}
+body.s-lg-guide-body .btn-accent:hover {
+  background: var(--csp-gold-hover);
+  border-color: var(--csp-gold-hover);
+  color: var(--csp-navy);
+}
+body.s-lg-guide-body .btn-outline-secondary {
+  background: transparent;
+  /* T-07 (WCAG 1.4.11): see .csp-btn-ghost above — same fix. */
+  border-color: var(--csp-navy-40);
+  color: var(--csp-navy);
+}
+body.s-lg-guide-body .btn-outline-secondary:hover {
+  background: var(--csp-gray);
+  border-color: var(--csp-navy-80);
+  color: var(--csp-navy);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GUIDE SIDEBAR NAV (#s-lg-guide-tabs) — USWDS-inspired reskin of
+   LibGuides' own guide-page-list sidebar (left column on a sidebar
+   guide, e.g. the MBA guide). Real markup, confirmed live (2026-11):
+
+     #s-lg-guide-tabs[role=navigation][aria-label="Guide Pages"]
+       ul.nav.nav-pills.flex-column          (top-level guide pages)
+         li.nav-item[.active]
+           a.nav-link[.active]
+           ul.list-group.s-lg-boxnav          (*)
+             li.list-group-item > a
+         li.nav-item.dropdown
+           a.nav-link + button.s-lg-tab-drop  (collapsed by default)
+           ul.s-lg-subtab-ul.nav-stacked
+             li.dropdown-item > a
+
+     (*) Only appears under the CURRENTLY ACTIVE top-level page, and
+     only when that guide uses "box titles as anchor links" — these
+     are same-page anchor jumps to a box further down the page (hrefs
+     are #s-lg-box-NNNN, not separate URLs), not a second navigation
+     level with its own "current" state. A guide using "display
+     subpages" instead won't have this list at all; a guide with
+     neither won't either. Don't assume every guide has it.
+
+   Previously: Bootstrap's own .nav-pills (rounded pill buttons) and
+   .list-group (bordered, shadowed card per item) defaults, which is
+   the "boxed card" look explicitly not wanted here. Reskinned to a
+   flat, bordered-divider list with a left-border accent on the
+   current page — same shape as USWDS's side navigation component
+   (nav > ul > li, .usa-current gets a border + bold weight, nested
+   sublists get further indent, no per-item card chrome) — rather
+   than literally copying USWDS's own blue color palette.
+
+   The whole nav is one white card (matching .s-lib-box elsewhere) so
+   it reads as part of the same sidebar-box stack as any other boxes
+   below it (e.g. "Help with Citations").
+
+   aria-current="page" on the active top-level link is added by JS
+   (libguides-2-custom-js.js) — CSS can't add a missing attribute.
+   ═══════════════════════════════════════════════════════════════════ */
+/* #s-lg-guide-tabs itself wraps MORE than just the page-list nav --
+   confirmed live (2026-11): it also contains a second child
+   (div.s-lg-row.margin-top-med) holding whatever sidebar boxes come
+   after the nav (e.g. "Help with Citations"). Card styling belongs on
+   the nav <ul> specifically (the direct child matching .nav.nav-pills)
+   -- putting it on #s-lg-guide-tabs itself bled the white background/
+   shadow/padding down across those other boxes too. */
+#s-lg-guide-tabs > .nav.nav-pills {
+  background: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 14px rgba(0,0,0,.07) !important;
+  padding: 4px 0 !important;
+  margin-bottom: 20px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#s-lg-guide-tabs .nav-item {
+  border-bottom: 1px solid var(--csp-gray);
+}
+#s-lg-guide-tabs .nav-item:last-child {
+  border-bottom: none;
+}
+#s-lg-guide-tabs .nav-link {
+  display: block;
+  padding: 12px 16px !important;
+  border-radius: 0 !important;
+  border-left: 4px solid transparent !important;
+  color: var(--csp-navy) !important;
+  font-family: var(--font-body);
+  font-size: .9375rem;
+  font-weight: 600 !important;
+  text-decoration: none;
+  transition: background .12s, border-color .12s;
+}
+#s-lg-guide-tabs .nav-link:hover {
+  /* Confirmed live: without !important this lost to some other
+     hover rule setting a solid dark-navy background -- combined with
+     this nav's own navy text color, that made the text disappear on
+     hover entirely. Forcing both background and color here so hover
+     can't silently inherit a color pairing from somewhere else again. */
+  background: var(--csp-gray) !important;
+  color: var(--csp-navy) !important;
+}
+#s-lg-guide-tabs .nav-link.active {
+  background: var(--csp-gold-light) !important;
+  border-left: 4px solid var(--csp-gold) !important;
+  font-weight: 700 !important;
+}
+/* Current page's own box-anchor jumps (.s-lg-boxnav) and a sibling
+   page's collapsed sub-pages (.s-lg-subtab-ul) — same flat, indented
+   treatment for both, no card/border/shadow per item. */
+#s-lg-guide-tabs .list-group.s-lg-boxnav,
+#s-lg-guide-tabs .s-lg-subtab-ul {
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+  border-radius: 0 !important;
+}
+#s-lg-guide-tabs .list-group-item,
+#s-lg-guide-tabs .dropdown-item {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 7px 16px 7px 36px !important;
+}
+#s-lg-guide-tabs .list-group-item a,
+#s-lg-guide-tabs .dropdown-item a {
+  color: var(--csp-navy-80) !important;
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent !important;
+}
+#s-lg-guide-tabs .list-group-item a:hover,
+#s-lg-guide-tabs .dropdown-item a:hover,
+#s-lg-guide-tabs .list-group-item:hover,
+#s-lg-guide-tabs .dropdown-item:hover {
+  /* Same fix as .nav-link:hover above, forced the same way -- don't
+     let hover background/color come from anywhere but this rule. */
+  background: var(--csp-gray) !important;
+  color: var(--csp-navy) !important;
+  text-decoration: underline;
+}
+#s-lg-guide-tabs .s-lg-tab-drop {
+  color: var(--csp-navy-60);
+}
+
+/* ── Mobile collapse (≤ 991.98px, same breakpoint as the system nav's
+   own navbar-expand-lg toggle) ───────────────────────────────────────
+   The toggle button itself (.csp-guide-nav-toggle) doesn't exist in
+   LibGuides' markup -- created by JS (libguides-2-custom-js.js) since
+   it needs the current page's own name as its label, which CSS can't
+   read.
+
+   IMPORTANT: the actual collapsing (max-height:0) is gated behind
+   .csp-js-collapsible, a class JS adds to the nav list only once it
+   has successfully built the toggle button -- confirmed live (2026-11)
+   that collapsing by viewport width alone, with no such gate, breaks
+   the page for real mobile visitors during the window between this
+   CSS going live (instant, via Amplify) and the JS being re-pasted
+   into Admin (manual, can lag by however long that takes): the nav
+   ends up permanently shut with nothing on the page able to open it.
+   Without JS (or before it's pasted), the list now stays fully
+   visible on mobile -- long, same as it's always been, but never
+   inaccessible. Don't remove this gate to "simplify" the CSS; it's
+   the fallback, not incidental. */
+.csp-guide-nav-toggle { display: none; }
+@media (max-width: 991.98px) {
+  .csp-guide-nav-toggle {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--csp-gold-light) !important;
+    border: none !important;
+    padding: 14px 16px !important;
+    font-family: var(--font-body);
+    font-size: .9375rem;
+    font-weight: 700 !important;
+    color: var(--csp-navy) !important;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0 !important;
+  }
+  .csp-guide-nav-toggle .csp-guide-nav-caret {
+    width: 13px; height: 13px; flex-shrink: 0;
+    transition: transform .2s ease;
+  }
+  .csp-guide-nav-toggle[aria-expanded="true"] .csp-guide-nav-caret {
+    transform: rotate(180deg);
+  }
+  #s-lg-guide-tabs > .nav.nav-pills.csp-js-collapsible {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .25s ease;
+    border-radius: 0 0 8px 8px !important;
+  }
+  #s-lg-guide-tabs > .nav.nav-pills.csp-js-collapsible.is-open {
+    max-height: 2000px;
+  }
+  /* The expanded panel already states the current page in the toggle
+     button itself -- showing it again as the first (highlighted) link
+     in the list below is a dead, redundant link to the page you're
+     already on. Hide just the <a>, not the whole .nav-item: the
+     current page's own box-anchor jump links (.s-lg-boxnav --
+     OneSearch, Searching in OneSearch, etc.) are the active item's
+     *sibling*, not the link's child, and should stay usable once
+     open -- confirmed live that hiding the whole .nav-item took those
+     down with it, which is more than intended. */
+  #s-lg-guide-tabs > .nav.nav-pills.csp-js-collapsible.is-open > .nav-item.active > .nav-link {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPARISON GRID — two-column "which option is right for you" layout
+   (built for Tutoring's Peer vs. Brainfuse comparison). Uses Bootstrap's
+   .row/.col-md-6 for the responsive split (stacks below md, 768px) and
+   custom CSS for the visual treatment. Meant to sit inside a guide box
+   as the box's Rich Text content — the box's own title field is the
+   heading above it, not a heading written into this markup. Reusable
+   for any two-option comparison, not Tutoring-specific.
+   ═══════════════════════════════════════════════════════════════════ */
+.compare-wrap { background: var(--csp-page-bg); border: 1px solid var(--csp-gray); border-radius: 8px; overflow: hidden; }
+.compare-card { padding: 24px 28px; }
+.compare-card-right { border-left: 1px solid var(--csp-gray); }
+.compare-lead { font-size: .9375rem; line-height: 1.6; color: #333; margin: 0 0 16px; }
+.compare-lead strong { color: var(--csp-navy); }
+.compare-subhead { font-family: var(--font-display); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--csp-navy); margin: 0 0 10px; }
+.compare-list { margin: 0; padding-left: 20px; font-size: .9rem; color: #333; line-height: 1.6; }
+.compare-list li + li { margin-top: 6px; }
+@media (max-width: 767px) {
+  .compare-card-right { border-left: none; border-top: 1px solid var(--csp-gray); }
+}

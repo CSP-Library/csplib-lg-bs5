@@ -1,0 +1,21 @@
+{
+  "url": "https://library.csp.edu/about/contact?bs5=1",
+  "state": "default",
+  "axeVersion": "4.9.1",
+  "scanDate": "2026-12-05",
+  "note": "POST-DEPLOY rescan (Phase 5 closing step). CSS fix pushed to `updates` (Amplify redeployed) and footer-social.html pasted into LibGuides Admin by the user.",
+  "counts": { "violations": 0, "incomplete": 1, "passes": 28, "inapplicable": 34 },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
+      "affected": 1,
+      "example": "#s-ui-cc-msg",
+      "status": "Vendor cookie-consent banner, not in this repo. No action needed."
+    }
+  ],
+  "result": "T-01 (footer link contrast) is fully resolved — no longer in violations. T-04 (footer-social aria-label) is fully resolved — no longer in incomplete. Zero real violations and zero real incomplete items on this page."
+}

@@ -8,6 +8,11 @@
    • Stats bar replaced with AI Research Assistant feature bar
    • Hero + feature bar wrapped in .s-lg-box-wrapper-hero div
      (no Box CSS class field needed — wrapper is inside the HTML)
+   • T-06 (a11y doc-hygiene): synced the hero search markup with the
+     already-live QA-001 fix in libguides-5-box1-hero.html — plain
+     <div>/<button type="button" onclick="doSearch()"> replaced with a
+     real <form>/<button type="submit">. This file had gone stale
+     after that fix landed in the box file but not here.
 
    INSTRUCTIONS — HOW TO USE THIS FILE:
    ─────────────────────────────────────────────────────────────────
@@ -80,10 +85,10 @@
         <h1 class="hero-heading" id="hero-heading">Start your research.<br>Get the <em>support</em> you need.</h1>
         <p class="hero-sub">Books, articles, databases, tutoring, and writing support — all in one place for the Concordia community.</p>
 
-        <div class="hero-search-form" role="search" aria-label="OneSearch">
-          <input type="text" id="heroSearch" placeholder="Search books, articles, journals, and more…" aria-label="Search OneSearch">
-          <button type="button" onclick="doSearch()">Search</button>
-        </div>
+        <form class="hero-search-form" id="heroSearchForm" role="search" aria-label="OneSearch">
+          <input type="text" id="heroSearch" name="q" placeholder="Search books, articles, journals, and more…" aria-label="Search OneSearch">
+          <button type="submit">Search</button>
+        </form>
 
         <nav class="hero-search-alts" aria-label="Search alternatives">
           <a class="hero-alt-link" href="https://library.csp.edu/?b=s&group_id=28452">
@@ -253,19 +258,19 @@
           <h2 class="section-title" style="color:#fff" id="audience-heading">I'm a…</h2>
         </div>
         <nav class="audience-grid" aria-label="Audience research guides">
-          <a class="audience-item" style="display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:4px;text-decoration:none;" href="https://library.csp.edu/undergraduate">
+          <a class="audience-item" href="https://library.csp.edu/undergraduate">
             <i class="bi bi-person" aria-hidden="true"></i>Undergraduate Student
           </a>
-          <a class="audience-item" style="display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:4px;text-decoration:none;" href="https://library.csp.edu/graduate">
+          <a class="audience-item" href="https://library.csp.edu/graduate">
             <i class="bi bi-mortarboard" aria-hidden="true"></i>Graduate Student
           </a>
-          <a class="audience-item" style="display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:4px;text-decoration:none;" href="https://library.csp.edu/csp-global">
+          <a class="audience-item" href="https://library.csp.edu/csp-global">
             <i class="bi bi-globe-americas" aria-hidden="true"></i>CSP Global Student
           </a>
-          <a class="audience-item" style="display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:4px;text-decoration:none;" href="https://library.csp.edu/faculty">
+          <a class="audience-item" href="https://library.csp.edu/faculty">
             <i class="bi bi-building" aria-hidden="true"></i>Faculty &amp; Instructor
           </a>
-          <a class="audience-item" style="display:inline-flex;align-items:center;gap:9px;padding:12px 22px;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);color:#fff;border-radius:4px;text-decoration:none;" href="https://library.csp.edu/community-alumni">
+          <a class="audience-item" href="https://library.csp.edu/community-alumni">
             <i class="bi bi-people" aria-hidden="true"></i>Community or Alumni
           </a>
         </nav>
@@ -408,11 +413,12 @@
             </div>
             <div class="ne-card-body">
               <!-- LibGuides blog box renders here in production -->
-              <div class="ne-placeholder">
-                <i class="bi bi-megaphone" aria-hidden="true"></i>
-                <p>Latest news from the library appears here.<br>
-                  <code>s-lib-box: Blog / Recent Posts</code></p>
-              </div>
+
+<!-- !box_widget_includes_js.twig --><script>springshare_widget_config_1681498442607 = { path: 'blogs', link_text: 'Blogs' };</script>
+
+<div id="s-lg-widget-1681498442607">&nbsp;</div>
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+"://lgapi-us.libapps.com/widgets.php?site_id=23941&widget_type=12&widget_embed_type=1&output_format=1&widget_title=Blog+Posts&widget_height=250&widget_width=100%25&widget_link_color=007f7b&window_target=2&display_teaser=0&display_post=0&display_images=0&num_results=5&enable_more_results=0&blog_id=0&display_post_date=0&include_jquery=0&config_id=1681498442607";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","s-lg-widget-script-1681498442607");</script>
+
             </div>
           </div>
 
@@ -420,16 +426,17 @@
             <div class="ne-card-header">
               <h3 class="ne-card-title">Upcoming Events</h3>
               <a class="ne-card-link" href="https://csp.libcal.com/calendar/library" target="_blank" rel="noopener">
-                View all <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                View all <i class="bi bi-arrow-right" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new window)</span>
               </a>
             </div>
             <div class="ne-card-body">
               <!-- LibCal event widget renders here in production -->
-              <div class="ne-placeholder">
-                <i class="bi bi-calendar-event" aria-hidden="true"></i>
-                <p>Upcoming library events appear here.<br>
-                  <code>LibCal events widget</code></p>
-              </div>
+
+<div id="api_upc_cid_iid4267">&nbsp;</div>
+<script src="https://csp.libcal.com/api_events.php?m=upc&cid=&audience=&c=&d=&l=5&simple=ul_date&context=object&format=js"> </script>
+<style type="text/css">#api_upc_cid_iid4267 h3 { display: none; }
+</style>
+
             </div>
           </div>
 

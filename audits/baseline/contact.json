@@ -1,0 +1,31 @@
+{
+  "url": "https://library.csp.edu/about/contact?bs5=1",
+  "state": "default",
+  "axeVersion": "4.14.1",
+  "scanDate": "2026-12-05",
+  "counts": { "violations": 1, "incomplete": 1, "passes": 28, "inapplicable": 35 },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "wcagSC": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "affected": 18,
+      "example": "div:nth-child(2) > .footer-links > li:nth-child(1) > a",
+      "note": "Same footer-links contrast failure as mba.json, same affected count (18) — confirms this is a consistent, reproducible system-footer defect across ordinary guide pages, not page-specific. Did not appear on the home-page scan. Root cause confirmed and documented in audits/baseline/mba.json: a same-day CSS specificity regression from commit 24bdcd8, not a pre-existing docs/qa finding."
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "wcag": ["wcag2a"],
+      "wcagSC": "4.1.2",
+      "help": "Elements must only use permitted ARIA attributes",
+      "affected": 1,
+      "example": ".footer-social",
+      "note": "Same as home and mba — shared system footer markup."
+    }
+  ]
+}

@@ -1,10 +1,17 @@
 <!-- ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — SITE-WIDE FOOTER
    LibGuides Admin → System Settings → Look & Feel → Header & Footer → Footer
-   Version: 2
+   Version: 3
    ═══════════════════════════════════════════════════════════════════
 
    CHANGES IN THIS VERSION:
+   • T-04 (WCAG 4.1.2): .footer-social changed from <div aria-label> to
+     <nav aria-label> -- aria-label isn't supported on a <div> with no
+     ARIA role; <nav> is the correct native element for a link group
+     and supports aria-label natively. No CSS change needed (every
+     .footer-social rule is class-scoped).
+
+   CHANGES IN PRIOR VERSION (2):
    • QA-004: Admin link styled by .footer-admin in Custom CSS (readable
      muted color; inline styles and mouseover handlers removed)
    • QA-005: "Back to top" points to #s-lg-public-skiplink (the old
@@ -24,14 +31,14 @@
           <address class="footer-address" style="font-style:normal">
             1282 Concordia Avenue<br>Saint Paul, MN 55104
           </address>
-          <div class="footer-social" aria-label="Social media">
+          <nav class="footer-social" aria-label="Social media">
             <a href="https://www.facebook.com/csplibrary/" target="_blank" rel="noopener" aria-label="Facebook">
               <i class="bi bi-facebook" aria-hidden="true"></i>
             </a>
             <a href="https://www.instagram.com/csplibrary/" target="_blank" rel="noopener" aria-label="Instagram">
               <i class="bi bi-instagram" aria-hidden="true"></i>
             </a>
-          </div>
+          </nav>
         </div>
 
         <!-- Col 2: Find Resources -->

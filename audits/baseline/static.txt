@@ -1,0 +1,8 @@
+html-validate was NOT run in this session — no Node/npx available in this sandbox (same gap documented in audits/stack.md for the axe-core CLI).
+
+package.json and .htmlvalidate.json were added at the repo root (devDependency-only, see audits/stack.md "Phase 3 linter" section for why and its unverified status). To produce this file's real contents, run from the repo root:
+
+    npm install
+    npx html-validate "libguides/**/*.html" "subsites/**/*.html" > audits/baseline/static.txt
+
+This was not fabricated — do not treat an empty/placeholder result as "zero lint issues found."

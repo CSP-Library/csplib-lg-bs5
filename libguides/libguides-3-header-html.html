@@ -1,7 +1,7 @@
 <!-- ═══════════════════════════════════════════════════════════════════
    CSP LIBRARY — SITE-WIDE HEADER
    LibGuides Admin → System Settings → Look & Feel → Header & Footer → Header
-   Version: 2
+   Version: 8
    ═══════════════════════════════════════════════════════════════════
 
    INSTRUCTIONS:
@@ -9,7 +9,9 @@
    the accordion). Do NOT include this comment block if the field doesn't
    accept HTML comments — start from the <link> tags below.
 
-   The <link> tags load Bootstrap 5.3, Bootstrap Icons, and Google Fonts.
+   The <link> tags load Bootstrap 5.3, Bootstrap Icons, Google Fonts,
+   and (during active dev) the project's own Custom CSS from this
+   repo's Amplify deploy — see the comment above that link below.
    If your Custom CSS @import approach works for icons/fonts, you can
    remove those <link> tags and keep only the nav HTML.
 
@@ -32,6 +34,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet">
 
+<!-- CSP Library Custom CSS — loaded from this repo's own Amplify deploy
+     (updates branch) instead of pasted into the Custom CSS Admin field,
+     so it's no longer limited by that field's ~59K character cap and
+     doesn't need re-pasting after every edit. Dev-phase only; see
+     CLAUDE.md for the plan to consolidate hosting once the redesign
+     stabilizes. The Custom CSS Admin field should be left empty while
+     this is in place — don't maintain both at once. -->
+<link href="https://updates.d1owbq5psbdlss.amplifyapp.com/libguides/libguides-1-custom-css.css"
+      rel="stylesheet">
+
 <!-- Bootstrap 5.3 JS bundle (includes Popper) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmruXF/6bSfM9lMGvX4OdvSGjO4"
@@ -42,8 +54,10 @@
      of <body>; a second copy was a duplicate and a third pointed at a
      #main-content target that never existed. -->
 
-<!-- Announcement bar -->
-  <div class="announcement-bar" role="banner" style="display:block">
+<!-- Announcement bar — hidden for now (markup/link kept; the CSS default
+     for .announcement-bar is display:none, so this just reverts to that;
+     set style="display:block" here to turn it back on). -->
+  <div class="announcement-bar" role="banner" style="display:none">
     Library summer hours now in effect.
     <a href="https://csp.libcal.com/hours/">See current hours →</a>
   </div>
@@ -69,11 +83,22 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
+      <!-- Brightspace/D2L iframe embedding: hidden by default (see
+           "Brightspace embed" in libguides-1-custom-css.css), shown in
+           place of the hamburger toggle/collapsible nav above when
+           libguides-2-custom-js.js detects real iframe embedding. The
+           full site nav isn't worth replicating in a cramped LMS
+           iframe -- this sends the student to the real site instead. -->
+      <a class="csp-navbar-embed-link ms-auto me-2" href="https://library.csp.edu/home" target="_blank" rel="noopener">
+        Visit the full Library site
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+      </a>
+
       <div class="collapse navbar-collapse" id="cspNavCollapse">
         <ul class="navbar-nav ms-auto align-items-lg-center" role="list">
 
           <!-- Find Resources -->
-          <li class="nav-item csp-nav-item" id="cspItemFind" role="listitem">
+          <li class="nav-item csp-nav-item csp-nav-main-item" id="cspItemFind" role="listitem">
             <button class="nav-link csp-nav-link" id="cspTriggerFind" aria-expanded="false" aria-controls="cspDropFind" type="button">
               Find Resources
               <svg class="csp-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -92,7 +117,7 @@
           </li>
 
           <!-- Services -->
-          <li class="nav-item csp-nav-item has-mega" id="cspItemServices" role="listitem">
+          <li class="nav-item csp-nav-item has-mega csp-nav-main-item" id="cspItemServices" role="listitem">
             <button class="nav-link csp-nav-link" id="cspTriggerServices" aria-expanded="false" aria-controls="cspDropServices" type="button">
               Services
               <svg class="csp-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -119,8 +144,10 @@
                 <div>
                   <p class="csp-col-heading">Faculty Support</p>
                   <a class="csp-mega-link" href="https://library.csp.edu/faculty"><i class="bi bi-building" aria-hidden="true"></i><span>Faculty Guide to the Library</span></a>
-                  <a class="csp-mega-link" href="https://library.csp.edu/faculty/instruction"><i class="bi bi-presentation" aria-hidden="true"></i><span>Request Library Instruction</span></a>
+                  <a class="csp-mega-link" href="https://library.csp.edu/faculty/instruction"><i class="bi bi-easel" aria-hidden="true"></i><span>Request Library Instruction</span></a>
                   <a class="csp-mega-link" href="https://library.csp.edu/cic/home"><i class="bi bi-journals" aria-hidden="true"></i><span>Curriculum &amp; Instruction Center</span></a>
+                  <a class="csp-mega-link" href="https://library.csp.edu/ai"><i class="bi bi-robot" aria-hidden="true"></i><span>AI Guidance for Faculty</span></a>
+                  <a class="csp-mega-link" href="https://library.csp.edu/accessibility"><i class="bi bi-universal-access" aria-hidden="true"></i><span>Accessibility Guidance for Faculty</span></a>
                 </div>
                 <div>
                   <p class="csp-col-heading">Other Services</p>
@@ -132,7 +159,7 @@
           </li>
 
           <!-- About -->
-          <li class="nav-item csp-nav-item" id="cspItemAbout" role="listitem">
+          <li class="nav-item csp-nav-item csp-nav-main-item" id="cspItemAbout" role="listitem">
             <button class="nav-link csp-nav-link" id="cspTriggerAbout" aria-expanded="false" aria-controls="cspDropAbout" type="button">
               About
               <svg class="csp-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true">

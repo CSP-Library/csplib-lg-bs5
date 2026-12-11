@@ -1,0 +1,32 @@
+{
+  "url": "https://library.csp.edu/mba?bs5=1",
+  "state": "default",
+  "axeVersion": "4.9.1",
+  "scanDate": "2026-12-05",
+  "note": "POST-DEPLOY rescan (Phase 5 closing step). CSS fix pushed to `updates` (Amplify redeployed) and footer-social.html pasted into LibGuides Admin by the user.",
+  "counts": { "violations": 1, "incomplete": 1, "passes": 30, "inapplicable": 32 },
+  "violations": [
+    {
+      "id": "image-alt",
+      "impact": "critical",
+      "wcag": ["wcag2a"],
+      "help": "Images must have alternate text",
+      "affected": 1,
+      "example": ".onesearch-ra-sprite",
+      "status": "T-03 — vendor-owned (confirmed via grep: not in this repo). Nothing to fix here."
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
+      "affected": 3,
+      "breakdown": "#s-ui-cc-msg (1, vendor cookie banner) + .onesearch-ra-promo and .onesearch-ra-promo > strong (2, T-05's mba portion, vendor OneSearch widget).",
+      "example": "#s-ui-cc-msg",
+      "status": "No action needed — both vendor-owned, not in this repo."
+    }
+  ],
+  "result": "T-01 (footer link contrast) is fully resolved — no longer in violations. T-04 (footer-social aria-label) is fully resolved — no longer in incomplete."
+}

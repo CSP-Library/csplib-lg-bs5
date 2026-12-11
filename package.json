@@ -1,0 +1,14 @@
+{
+  "name": "csplib-lg-bs5-a11y-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dev-only tooling for the WCAG 2.1 AA audit and its CI gate. This is NOT a build step for the site itself — per CLAUDE.md, every file under libguides/ and subsites/ is a static paste target for LibGuides Admin, with no compilation or bundling. Nothing here changes how the site is deployed.",
+  "scripts": {
+    "lint:html": "html-validate \"libguides/**/*.html\" \"subsites/**/*.html\"",
+    "a11y:ci": "pa11y-ci"
+  },
+  "devDependencies": {
+    "html-validate": "^8.24.0",
+    "pa11y-ci": "^3.1.0"
+  }
+}

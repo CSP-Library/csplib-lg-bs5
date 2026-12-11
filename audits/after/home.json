@@ -1,0 +1,21 @@
+{
+  "url": "https://library.csp.edu/bs5home?bs5=1",
+  "state": "default",
+  "axeVersion": "4.9.1",
+  "scanDate": "2026-12-05",
+  "note": "POST-DEPLOY rescan (Phase 5 closing step). CSS fix pushed to `updates` (Amplify redeployed) and footer-social.html pasted into LibGuides Admin by the user. Confirmed live via getComputedStyle/tagName before scanning: .footer-social is now <nav>, .footer-links a is rgba(255,255,255,.55) (white), .ne-placeholder is rgb(74,104,137) (--csp-navy-60).",
+  "counts": { "violations": 0, "incomplete": 1, "passes": 30, "inapplicable": 32 },
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine)",
+      "affected": 23,
+      "breakdown": "1 node is #s-ui-cc-msg (vendor cookie-consent banner, not in this repo). 22 nodes are hero text (.hero-eyebrow, #hero-heading, em, .hero-sub, hero-search button, .hero-alt-link x4, .hero-alt-sep x3) plus the 'More at the Library' card text (.more-card-tag/-title/-link x3 cards = 9 nodes). Full target list confirmed via axe node dump.",
+      "status": "Manually verified, no code fix needed for either group — see audits/triage.md T-05 for the full contrast analysis of both the hero gradient and the more-card gradient, including live zoomed screenshots of all 3 card photos. #s-ui-cc-msg is vendor platform chrome (confirmed via grep: not in this repo)."
+    }
+  ],
+  "result": "T-01 (footer link contrast) and T-04 (footer-social aria-label) are both fully resolved on the live site — neither appears in violations OR incomplete anymore. T-02 (ne-placeholder contrast) is resolved — no longer in violations."
+}

@@ -1,0 +1,48 @@
+{
+  "url": "https://library.csp.edu/bs5home?bs5=1",
+  "state": "default",
+  "axeVersion": "4.14.1",
+  "scanDate": "2026-12-05",
+  "counts": { "violations": 1, "incomplete": 2, "passes": 30, "inapplicable": 33 },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "wcagSC": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "affected": 20,
+      "example": ".ne-card:nth-child(1) > .ne-card-body > .ne-placeholder > p"
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "wcag": ["wcag2a"],
+      "wcagSC": "4.1.2",
+      "help": "Elements must only use permitted ARIA attributes",
+      "affected": 1,
+      "example": ".footer-social"
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "wcag": ["wcag2aa"],
+      "wcagSC": "1.4.3",
+      "help": "Elements must meet minimum color contrast ratio thresholds (could not auto-determine — pseudo-element/gradient background)",
+      "affected": 22,
+      "example": ".hero-eyebrow",
+      "manualVerification": "Phase 5 (T-05): no code fix needed. getBoundingClientRect() placed .hero-eyebrow/.hero-stat-label in the 18-40% band of the hero width, i.e. the .hero-overlay gradient's .90->.80 opacity stops (its darkest range). Computed contrast for every distinct hero text color (#EFCC7D, #E6B222, #fff, rgba(255,255,255,.65)) against that overlay composited over backgrounds from the actual photo (dark forest/building imagery, confirmed via zoomed screenshot) up to a deliberately generous bright-photo stand-in (220,220,210) the real photo doesn't match. Worst case 5.5:1-8.2:1 (generous assumption), realistic case 7:1-12:1 -- all clear the 4.5:1 AA floor. .hero-alt-sep's decorative dot is aria-hidden=true, correctly excluded. See audits/triage.md T-05."
+    }
+  ],
+  "correction": "This baseline scan did NOT catch the footer-links color-contrast regression (see audits/triage.md T-01) that mba.json and contact.json did catch, even though the home page also carries body.s-lg-guide-body and is equally affected -- confirmed directly during Phase 5 fix verification (re-scanning this exact page caught it on a later load). The original per-page scope note ('not seen on the home-page scan... bs5home doesn't carry body.s-lg-guide-body') was wrong; corrected in audits/triage.md and audits/baseline/SUMMARY.md. Left unclear why this one scan missed it -- possibly a timing/race condition between CSS custom-property resolution and axe's evaluation on that particular page load -- but the underlying defect was present here the whole time.",
+  "interactionChecks": {
+    "findResourcesDropdown_mouseClick": "opens correctly, no new axe violations vs. default state",
+    "findResourcesDropdown_keyboardEnter": "PASS — aria-expanded false→true, panel visible, confirms docs/qa QA-002 fix is live (desktop dropdowns previously required a pointer)",
+    "findResourcesDropdown_escape": "PASS — aria-expanded true→false, focus returns to the trigger button",
+    "oneSearch_emptySubmit": "PASS — stays safely on the homepage, no console errors",
+    "oneSearch_querySubmit_fermentation": "PASS — navigates to the real Primo results page (vendor domain, out of scope), confirms docs/qa QA-001 fix is live (previously threw 'doSearch is not defined')",
+    "mobileViewport_320_390": "NOT TESTED — resize_window reported success but window.innerWidth stayed 1124 regardless of requested size; this session's browser tooling can't actually change the rendered viewport. Flagged in audits/stack.md and deferred to Phase 6 as needing human verification on a real narrow viewport/device."
+  }
+}
